@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
+# -----------------------------------------------------------------------------
 # GenomeScan internship repository.
-# Copyright (C) 2021 Jasper Boom
+# Copyright (C) 2023 Jasper Boom
 
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as
@@ -17,6 +18,7 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # Contact information: info@jboom.org.
+# -----------------------------------------------------------------------------
 
 #SBATCH --job-name="neat-3.4"
 #SBATCH --mem=10G
@@ -30,6 +32,11 @@
 main() {
     # The main function:
     #     Contains all test code for running neat v3.4 code locally.
+    #     This tool is python based, and seems to work. Sadly the most recent
+    #     version (4.0) got recalled due to issues. The example below is the
+    #     most basic way of generating reads and a VCF + BAM file of simulated
+    #     data. I still need to add a predefined VCF and random variant
+    #     generator flag.
     source /home/j.boom/mambaforge/bin/activate neat
 
     time_stamp="$(date +"%d-%m-%y-%T")"
@@ -44,8 +51,8 @@ main() {
 
 # The getopts function.
 # https://kodekloud.com/blog/bash-getopts/
-OPTSTRING="vh"
-while getopts ${OPTSTRING} option;
+OPT_STRING="vh"
+while getopts ${OPT_STRING} option;
 do
     case ${option} in
         v)
