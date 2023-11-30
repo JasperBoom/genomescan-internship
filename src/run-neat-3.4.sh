@@ -24,9 +24,9 @@
 #SBATCH --mem=10G
 #SBATCH --cpus-per-task=10
 #SBATCH --export=ALL
-#SBATCH --output="/home/j.boom/logs/neat-3.4.log"
-#SBATCH --error="/home/j.boom/errors/neat-3.4.error"
-#SBATCH --time=12:15:0
+#SBATCH --output="/home/j.boom/logs/R-%x-%j.log"
+#SBATCH --error="/home/j.boom/errors/R-%x-%j.error"
+#SBATCH --time=120:15:0
 #SBATCH --partition=high,low
 
 main() {
@@ -43,10 +43,18 @@ main() {
 
     python3 /home/j.boom/tool-testing/NEAT-3.4/gen_reads.py \
         -r "/home/j.boom/tool-testing/data/Homo_sapiens.GRCh38.dna.primary_assembly.fa" \
-        -R 101 \
-        -o "/home/j.boom/tool-testing/simulated_data/${time_stamp}" \
-        --vcf \
-        --bam
+        -R 147 \
+        -o "/home/j.boom/tool-testing/simulated_data/R-${SLURM_JOB_NAME}-${SLURM_JOB_ID}" \
+        -p 2 \
+        -M 0.05 \
+        -m "/home/j.boom/tool-testing/NEAT-3.4/models/MutModel_NA12878.pickle.gz" \
+        --pe 300 30 \
+        -v "/home/j.boom/tool-testing/NEAT-3.4/data/small.vcf" \
+        --rng 1995 \
+        --no-fastq \
+        --vcf
+        #-e "/home/j.boom/tool-testing/NEAT-3.4/models/default_error_model.pickle.gz" \
+        #-v "/home/j.boom/clinvar/pathogenic_example.vcf" \
 }
 
 # The getopts function.
