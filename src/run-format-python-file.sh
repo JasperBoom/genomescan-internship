@@ -24,25 +24,29 @@
 #SBATCH --mem=10G
 #SBATCH --cpus-per-task=10
 #SBATCH --export=ALL
-#SBATCH --output="/mnt/titan/users/j.boom/logs/format-python-file.log"
-#SBATCH --error="/mnt/titan/users/j.boom/errors/format-python-file.error"
+#SBATCH --output="/mnt/titan/users/j.boom/logs/R-%x-%j.log"
+#SBATCH --error="/mnt/titan/users/j.boom/errors/R-%x-%j.error"
 #SBATCH --time=1:15:0
-#SBATCH --partition=high,low
+#SBATCH --partition=all
 
 main() {
     # The main function:
-    #     This function runs black in singularity to format an input
-    #     python file.
+    #     This function runs black in singularity to format the input
+    #     python files.
     singularity \
         exec \
             --containall \
-           --bind /home docker://pyfound/black:latest_release \
+           --bind /home,/mnt docker://pyfound/black:latest_release \
             black \
                 --line-length 80 \
                 --target-version py312 \
                 --verbose \
                 /home/j.boom/develop/galaxy-tools-umi-isolation/src/umi-isolation.py \
-                /home/j.boom/develop/genomescan/src/process-xml.py
+                /home/j.boom/develop/genomescan/src/process-xml.py \
+                /home/j.boom/develop/genomescan/src/imiv.py \
+                /home/j.boom/develop/genomescan/snakemake-tutorial/scripts/plot-quals.py
+                # The script below is python 2. Black does not support python 2.
+                # /mnt/titan/users/j.boom/tool-testing/vep/vep_grch37/plugins_data/fathmm.py
 }
 
 # The getopts function.
@@ -70,7 +74,8 @@ do
             echo " -h          Show this help page and exit."
             echo ""
             echo "This script runs the black tool on an input python file."
-            echo "Black is used to format python code and convert to PEP8."
+            echo "Black is used to format python code and convert to"
+            echo "their adjusted version of PEP8."
             echo ""
 
             exit
