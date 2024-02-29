@@ -1,5 +1,5 @@
 ---
-title: "Investigate ClinVar & GIAB test set"
+title: "Investigate ClinVar & GIAB test set with general cancer mutations"
 date: "`r Sys.Date()`"
 author: "J. Boom"
 format:
@@ -27,6 +27,8 @@ library("plotROC")
 library("data.table")
 library("Rtsne")
 library("cutpointr")
+library("quarto")
+library("umap")
 ```
 
 # Run document setup
@@ -56,16 +58,14 @@ theme_set(theme_bw())
 # Read in the tsv file in the data folder, the original test set based on
 # ClinVar and GIAB.
 giab <- read_tsv(
-    "/home/j.boom/develop/genomescan/data/benchmark-vcf/2024-02-05/benchmark.annotated.tab",
+    "/home/j.boom/develop/genomescan/data/clinvar-giab-test-data/general-cancer/giab-clinvar.annotated.edit.tab",
     col_names=TRUE,
-    skip=57,
+    skip=52,
     show_col_types = FALSE)
 ```
 
 ## Inspect & select data from ClinVar/GIAB data
 ```{r}
-#| label: tbl-data
-#| tbl-cap: _The first 8 rows of the most important numeric annotations._
 #| warning: false
 
 # Condense rows to one per variation id, vep reports all transcripts it can
@@ -98,17 +98,13 @@ giab.nomissing <- giab.select |>
     dplyr::mutate_at(c("ClinVar_CLNSIG"),
                      as.factor) |>
     tibble::column_to_rownames(var="Variation_id")
-
-# Display the first 8 lines of the data.
-head(giab.nomissing,
-     n=8) |>
-    knitr::kable(format="html") |>
-    kableExtra::kable_classic(full_width=FALSE)
 ```
 
-## Run PCA package for ClinVar/GIAB data
 ```{r}
 #| warning: false
+#| echo: false
+
+# Run PCA package for ClinVar/GIAB data.
 
 # http://www.sthda.com/english/wiki/factoextra-r-package-
 # easy-multivariate-data-analyses-and-elegant-visualization
@@ -135,9 +131,11 @@ giab.pc2.contribs <- fviz_contrib(giab.pca.data,
                                   top=10)
 ```
 
-## Run prcomp package for ClinVar/GIAB data
 ```{r}
 #| warning: false
+#| echo: false
+
+# Run prcomp package for ClinVar/GIAB data.
 
 # https://plotly.com/ggplot2/pca-visualization/
 # Perform a principal component analysis, include centering and scaling of data.
@@ -148,9 +146,11 @@ giab.prcomp.data <- prcomp(
     scale.=TRUE)
 ```
 
-## Create a scatterplot for ClinVar/GIAB data
 ```{r}
 #| warning: false
+#| echo: false
+
+# Create a scatterplot for ClinVar/GIAB data.
 
 # Prepare data from prcomp for ggplot scatterplot.
 giab.pca.scatterplot.data <- cbind(
@@ -196,14 +196,13 @@ giab.pca.scatterplot <- ggplot(
                      sep=" "),
                "%",
                sep=""))
-
-# Print the scatterplot.
-giab.pca.scatterplot
 ```
 
-## Create a barplot for ClinVar/GIAB data
 ```{r}
 #| warning: false
+#| echo: false
+
+# Create a barplot for ClinVar/GIAB data.
 
 # Prepare data from prcomp for ggplot barplot.
 giab.pca.barplot.data <- cbind(giab.pc1.contribs$data[,c(1,2)],
@@ -244,18 +243,17 @@ giab.pca.barplot <- ggplot(data=giab.pca.barplot.data,
     scale_fill_manual(values=c("#003670",
                                "#ec9e62"),
                       name="Principal component") +
-    ggtitle("Contribution of the different annotation sources in principal\
-             components one and two") +
+    ggtitle("Contribution to the variance of the different annotation sources\
+             for principal components one and two") +
     xlab("Annotation source") +
     ylab("Contribution (%)")
-
-# Print the barplot.
-giab.pca.barplot
 ```
 
-## Create scatterplot using the annotation scores for ClinVar/GIAB data
 ```{r}
 #| warning: false
+#| echo: false
+
+# Create scatterplot using the annotation scores for ClinVar/GIAB data.
 
 # Create a scatterplot of purely the scores we got from CAPICE and FATHMM
 # coding.
@@ -270,17 +268,16 @@ giab.scores.scatterplot <- ggplot(
     scale_colour_manual(values=c("#83b96d",
                                  "#003670"),
                         name="Clinical significance") +
-    ggtitle("Annotation scores from CAPICE and FATHMM coding") +
-    xlab("CAPICE source") +
-    ylab("FATHMM coding score")
-
-# Print the scatterplot.
-giab.scores.scatterplot
+    ggtitle("Annotation scores from CAPICE and FATHMM-coding") +
+    xlab("CAPICE score") +
+    ylab("FATHMM-coding score")
 ```
 
-## Create TSNE plot for GIAB/ClinVar data
 ```{r}
 #| warning: false
+#| echo: false
+
+# Create tsne plot for GIAB/ClinVar data.
 
 # https://plotly.com/ggplot2/pca-visualization/
 # Create a TSNE object using the annotation columns, make sure to ignore
@@ -290,18 +287,20 @@ giab.tsne <- Rtsne(
     as.matrix(giab.nomissing[,1:5]),
     check_duplicates=FALSE)
 
-# Extract the coordinates created by TSNE and add a column for colouring.
+# Extract the coordinates created by tsne and add a column for colouring.
 giab.tsne.data <- data.frame(
     x=giab.tsne$Y[,1],
     y=giab.tsne$Y[,2],
     colour=giab.nomissing$ClinVar_CLNSIG)
 ```
 
-## Display the TSNE plot
 ```{r}
 #| warning: false
+#| echo: false
 
-# Use ggplot to display the TSNE results.
+# Create the tsne plot.
+
+# Use ggplot to display the umap results.
 giab.tsne.plot <- ggplot(
     data=giab.tsne.data,
     aes(x=x,
@@ -314,14 +313,51 @@ giab.tsne.plot <- ggplot(
     ggtitle("TSNE clustering of all annotation sources") +
     xlab("") +
     ylab("")
-
-# Print the TSNE plot.
-giab.tsne.plot
 ```
 
-# Use the cutpointr package for creating ROC plots
 ```{r}
 #| warning: false
+#| echo: false
+
+# Create the umap object.
+
+# Use the umap function to create the expected object.
+giab.umap <- umap(as.matrix(giab.nomissing[,1:5]))
+
+# Collect the right data from umap to be able to plot using ggplot.
+giab.umap.data <- data.frame(
+    x=giab.umap$layout[,1],
+    y=giab.umap$layout[,2],
+    colour=giab.nomissing$ClinVar_CLNSIG
+)
+```
+
+```{r}
+#| warning: false
+#| echo: false
+
+# Create the umap plot.
+
+# Use ggplot to display the umap results.
+giab.umap.plot <- ggplot(
+    data=giab.umap.data,
+    aes(x=x,
+        y=y,
+        colour=colour)) +
+    geom_point(size=2) +
+    scale_colour_manual(values=c("#003670",
+                                 "#00a6cf"),
+                        name="Clinical significance") +
+    ggtitle("UMAP clustering of all annotation sources") +
+    xlab("") +
+    ylab("")
+```
+
+```{r}
+#| warning: false
+#| echo: false
+
+# Use the cutpointr package for creating ROC plots.
 
 # Create the ROC objects with all required information.
 ## CADD_PHRED.
@@ -377,9 +413,11 @@ giab.cp.FATHMM_MKL_NC <- cutpointr(giab.nomissing,
                                    silent=TRUE)
 ```
 
-## Prepare the data for plotting ROC lines
 ```{r}
 #| warning: false
+#| echo: false
+
+# Prepare the data for plotting ROC lines.
 
 # Prepare the data for plotting the ROC line.
 giab.cp.CADD_PHRED.roc <- as.data.frame(
@@ -406,9 +444,11 @@ giab.cp.roc.data <- rbind(giab.cp.CADD_PHRED.roc,
                           giab.cp.FATHMM_MKL_NC.roc)
 ```
 
-## Also extract the optimal thresholds for classification
 ```{r}
 #| warning: false
+#| echo: false
+
+# Also extract the optimal thresholds for classification.
 
 # Prepare the data for plotting the thresholds in the ROC plots.
 ## CADD_PHRED.
@@ -500,9 +540,11 @@ giab.cp.roc.thresholds <- rbind(
     giab.cp.roc.FATHMM_MKL_NC.threshold.location.total)
 ```
 
-## Display the ROC plots
 ```{r}
 #| warning: false
+#| echo: false
+
+# Create the ROC plots.
 
 # Create ROC plots for the annotation sources, split over multiple windows.
 giab.lineplot <- ggplot(
@@ -529,8 +571,7 @@ giab.lineplot <- ggplot(
                                  "#003670",
                                  "#C73B1D"),
                         name="Annotation source") +
-    ggtitle("Receiver Operating Curves based on the five annotation\
-             score sets") +
+    ggtitle("Receiver Operating Curves based on the five annotation scores") +
     xlab("False Positive Rate") +
     ylab("True Positive Rate") +
     xlim(-0.1, 1) +
@@ -556,63 +597,56 @@ names(giab.lineplot.facet.titles) <- c(
     "CAPICE_SCORE",
     "FATHMM_MKL_C",
     "FATHMM_MKL_NC")
+```
 
-## Display the windowed ROC plots.
+# Display all plots
+## Display pca scatterplot
+```{r}
+#| warning: false
+
+giab.pca.scatterplot
+```
+
+## Display pca barplot
+```{r}
+#| warning: false
+
+giab.pca.barplot
+```
+
+## Display scores scatterplot
+```{r}
+#| warning: false
+
+giab.scores.scatterplot
+```
+
+## Display tsne plot
+```{r}
+#| warning: false
+
+giab.tsne.plot
+```
+
+## Display umap plot
+```{r}
+#| warning: false
+
+giab.umap.plot
+```
+
+## Display windowed ROC plots
+```{r}
+#| warning: false
+
 giab.lineplot +
     facet_wrap(. ~ annotation,
                labeller=labeller(
                    annotation=giab.lineplot.facet.titles))
 ```
 
-# Try out thresholds on ClinVar/GIAB data
-```{r}
-#| warning: false
-
-# Create a vector with the optimal thresholds, just as a reminder.
-MODEL.THRESHOLDS <- c(
-    21.5,
-    2.21509,
-    0.0089,
-    0.71714,
-    0.93525
-)
-
-# Select the variants that would classify as pathogenic.
-giab.validation.pathogenic <- giab.nomissing[
-    giab.nomissing$CADD_PHRED > 21.5 &
-    giab.nomissing$CADD_RAW > 2.21509 &
-    giab.nomissing$CAPICE_SCORE > 0.0089 &
-    giab.nomissing$FATHMM_MKL_C > 0.71714 &
-    giab.nomissing$FATHMM_MKL_NC > 0.93525
-,] |>
-    mutate(MODEL = "Pathogenic")
-
-# Select the variants that would classify as benign.
-giab.validation.benign <- giab.nomissing[
-    giab.nomissing$CADD_PHRED <= 21.5 &
-    giab.nomissing$CADD_RAW <= 2.21509 &
-    giab.nomissing$CAPICE_SCORE <= 0.0089 &
-    giab.nomissing$FATHMM_MKL_C <= 0.71714 &
-    giab.nomissing$FATHMM_MKL_NC <= 0.93525
-,] |>
-    mutate(MODEL = "Benign")
-
-# Combine the two subsets, now including a column with the classification.
-giab.validation.total <- rbind(
-    giab.validation.pathogenic,
-    giab.validation.benign
-)
-
-# Output a simple confusion matrix.
-table(
-    factor(giab.validation.total$ClinVar_CLNSIG),
-    factor(giab.validation.total$MODEL)
-) |>
-    knitr::kable(format="html") |>
-    kableExtra::kable_classic(full_width=FALSE)
-```
-
 # Output session information
+
 ```{r}
 #| warning: false
 
