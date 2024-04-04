@@ -25,11 +25,10 @@ start_job() {
     #     This function creates an interactive slurm job on an execution node.
     srun \
         --nodes=1 \
-        --ntasks=1 \
-        --ntasks-per-node=1 \
+        --ntasks=10 \
         --job-name=interactive-job \
         --partition=all \
-        --mem=125GB \
+        --mem=30GB \
         --export=ALL \
         --pty bash -i
 }
