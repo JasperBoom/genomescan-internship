@@ -41,16 +41,18 @@ format_file() {
                 --target-version py312 \
                 --verbose \
                 /home/j.boom/develop/genomescan/snakemake-tutorial/scripts/plot-quals.py \
-                /home/j.boom/develop/genomescan/src/python/imiv.py \
-                /home/j.boom/develop/genomescan/src/python/benchmark.py \
                 /home/j.boom/develop/genomescan/src/python/uk-genome-project.py \
-                /home/j.boom/develop/genomescan/src/python/combine-vcf.py \
                 /home/j.boom/develop/genomescan/src/python/training-test-subsets.py \
+                /home/j.boom/develop/genomescan/src/python/rank-variants.py \
                 /home/j.boom/develop/genomescan/src/python/prepare-exomiser-files.py \
+                /home/j.boom/develop/genomescan/src/python/imiv.py \
+                /home/j.boom/develop/genomescan/src/python/filter-vep-vcf.py \
+                /home/j.boom/develop/genomescan/src/python/combine-vcf.py \
                 /home/j.boom/develop/genomescan/src/python/collect-exomiser-files.py \
-                /home/j.boom/develop/genomescan/src/python/analyse-exomiser-files.py \
                 /home/j.boom/develop/genomescan/src/python/calculate-final-rank.py \
-                /home/j.boom/develop/genomescan/src/python/process-vcf.py
+                /home/j.boom/develop/genomescan/src/python/benchmark.py \
+                /home/j.boom/develop/genomescan/src/python/analyse-exomiser-files.py \
+                /home/j.boom/develop/genomescan/src/python/monte-carlo-simulation.py
 }
 
 main() {
