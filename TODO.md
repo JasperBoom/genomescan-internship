@@ -1,6 +1,5 @@
-# GENOMESCAN TODO
+# GENOMESCAN-INTERNSHIP TODO
 ## Current
-- Rework all scripts and other files in the archive folder.
 
 ```text
 Copyright (C) 2025 Jasper Boom. All rights reserved.
