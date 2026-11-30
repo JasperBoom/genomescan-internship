@@ -7,13 +7,13 @@ rules are chained, how sample-wise jobs are expanded from configuration, and
 how final outputs are collected through a default target rule.
 
 ## Workflow Structure
-File                                         | Purpose
--------------------------------------------- | ------------------------------------------------------------------
-[snakefile.smk](snakefile.smk)               | Collect final outputs, call variants and request the quality plot.
-[read-mapping.smk](rules/read-mapping.smk)   | Map reads with BWA, then sort and index alignments with SAMtools.
-[plot-quals.py](scripts/plot-quals.py)       | Plot a histogram of variant quality scores.
-[config.yaml](envs/config.yaml)              | Define samples, paths and the prior mutation rate.
-[rulegraph.svg](images/rulegraph.svg)        | Show the workflow's rule graph.
+File                                       | Purpose
+------------------------------------------ | ------------------------------------------------------------------
+[snakefile.smk](snakefile.smk)             | Collect final outputs, call variants and request the quality plot.
+[read-mapping.smk](rules/read-mapping.smk) | Map reads with BWA, then sort and index alignments with SAMtools.
+[plot-quals.py](scripts/plot-quals.py)     | Plot a histogram of variant quality scores.
+[config.yaml](envs/config.yaml)            | Define samples, paths and the prior mutation rate.
+[rulegraph.svg](images/rulegraph.svg)      | Show the workflow's rule graph.
 
 ## Requirements And Usage
 The workflow declares Snakemake 7.23 or newer and calls BWA, SAMtools and

@@ -16,7 +16,7 @@ orchestration and tool integration in real-world settings.
 
 ## Wrapper Overview
 Script                                                       | Purpose
------------------------------------------------------------- | -----------------------------------------------------------------
+------------------------------------------------------------ | ------------------------------------------------------------
 [download-pgpuk.sh](download-pgpuk.sh)                       | Download UK Personal Genome Project input files.
 [run-benchmark.sh](run-benchmark.sh)                         | Create a ClinVar/GIAB benchmark dataset.
 [run-check-test-data.sh](run-check-test-data.sh)             | Check classification results against a known test dataset.

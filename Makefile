@@ -15,13 +15,6 @@ endif
 include Makefile.common
 
 # -----------------------------
-# Repository targets
-# -----------------------------
-.PHONY: version
-version: ## Show the version of this repository.
-	@echo "Makefile version: v${VERSION}"
-
-# -----------------------------
 # Snakefmt formatter targets
 # -----------------------------
 .PHONY: snakefmt
