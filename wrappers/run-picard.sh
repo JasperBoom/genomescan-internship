@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="picard"
 #SBATCH --mem=10G
@@ -15,9 +10,8 @@
 #SBATCH --partition=all
 
 run_tools() {
-    # The run_tools function:
-    #     This function runs pbgzip and picard in order to sort, compress and
-    #     index the input vcf files.
+    # This function runs pbgzip and picard in order to sort, compress and
+    # index the input VCF files.
     source /home/j.boom/miniconda3/bin/activate base
     for file in /mnt/titan/users/j.boom/data/vcf/*.vcf;
     do
@@ -52,16 +46,14 @@ run_tools() {
 }
 
 main() {
-    # The main function:
-    #     This function calls all processing functions in correct order.
+    # This function calls all processing functions in correct order.
     run_tools
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="i:vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         i)
             python_file=${OPTARG}

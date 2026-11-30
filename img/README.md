@@ -1,12 +1,15 @@
-# GENOMESCAN-INTERNSHIP img
+# GenomeScan Internship img
 This folder contains image assets used by this repository, primarily for
 documentation and project branding.
 
-```text
-Copyright (C) 2025 Jasper Boom. All rights reserved.
+The root README uses
+[genomescan-internship.png](genomescan-internship.png), an original cartoon
+illustration of a DNA helix linked to a variant-ranking display. Its round
+badge, bold outlines and bright colours match the other repository images.
 
-Proprietary and confidential. Unauthorized use, copying, modification,
-distribution, reverse engineering, disclosure, or creation of derivative
-works is strictly prohibited without prior written permission from
-Jasper Boom.
-```
+This illustration replaces the GenomeScan company logo. It represents the
+internship project, not the company's branding or endorsement.
+
+--------------------
+
+Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.

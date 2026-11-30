@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports.
+"""
+Generate a variant quality histogram inside a Snakemake workflow.
+
+Prerequisites:
+- Python with Matplotlib and pysam.
+- Snakemake supplies the input and output paths.
+"""
+
+# Imports
 import argparse
 import matplotlib
 import matplotlib.pyplot as plt

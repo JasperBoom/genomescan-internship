@@ -1,6 +1,7 @@
-<img src="./img/genomescan.png" alt="Genomescan logo" width="300">
+# GenomeScan Internship
+<img src="./img/genomescan-internship.png"
+     alt="DNA helix linked to a variant-ranking display" width="300">
 
-# GENOMESCAN-INTERNSHIP
 This repository contains scripts, analyses, and supporting documents created
 during my internship at GenomeScan.
 
@@ -15,7 +16,7 @@ evaluation of a classification-based approach for disease classification. In
 practice, this involved working primarily with existing machine learning
 classification models, combining multiple methods, and exploring whether these
 approaches could be integrated into a more complete end-to-end solution. Brain
-tumor data was used as the main test domain, including categories such as
+tumour data was used as the main test domain, including categories such as
 astrocytoma, oligodendroglioma, glioblastoma, craniopharyngioma, ependymoma,
 medulloblastoma, and glioma.
 
@@ -27,11 +28,28 @@ It was a very valuable and enjoyable period in which I learned a lot,
 both technically and professionally, while contributing to day-to-day
 research and development activities.
 
-```text
-Copyright (C) 2025 Jasper Boom. All rights reserved.
+## Table Of Contents
+- [CHANGELOG.md](CHANGELOG.md)
+- [LICENSE.md](LICENSE.md)
+- [TODO.md](TODO.md)
+- docs/
+  - [README.md](docs/README.md)
+  - [HPC.md](docs/HPC.md)
+- img/
+  - [README.md](img/README.md)
+- python/
+  - [README.md](python/README.md)
+- r-analysis/
+  - [README.md](r-analysis/README.md)
+- recipes/
+  - [README.md](recipes/README.md)
+- snakemake-tutorial/
+  - [README.md](snakemake-tutorial/README.md)
+- wrappers/
+  - [README.md](wrappers/README.md)
+- yaml/
+  - [README.md](yaml/README.md)
 
-Proprietary and confidential. Unauthorized use, copying, modification,
-distribution, reverse engineering, disclosure, or creation of derivative
-works is strictly prohibited without prior written permission from
-Jasper Boom.
-```
+--------------------
+
+Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.

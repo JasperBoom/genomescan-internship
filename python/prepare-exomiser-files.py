@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Prepare labelled variants and submit Exomiser runs across priority score
+thresholds in the original HPC environment.
+
+Prerequisites:
+- Python with NumPy and PyYAML.
+- Slurm, Singularity and Exomiser resources.
+"""
+
+# Imports
 import argparse
 import datetime
 import numpy
@@ -18,39 +22,35 @@ import yaml
 
 class Variants:
     """
-    The Variants class:
-        This class reads in the input vcf file as defined by the user and
-        updates each variant line in the file by adding a class identifier to
-        the info field. The updated lines are written to a new file.
+    This class reads in the input VCF file as defined by the user and updates
+    each variant line in the file by adding a class identifier to the info
+    field. The updated lines are written to a new file.
     """
 
     def __init__(self, vcf_file):
         """
-        The initializer function:
-            This function creates an instance attribute:
-                vcf_file = a string of the full path to the vcf file that is
-                           processed by exomiser.
+        This function creates an instance attribute:
+            vcf_file = a string of the full path to the VCF file that is
+                       processed by exomiser.
         """
         self.vcf_file = vcf_file
 
     @property
     def vcf_file(self):
         """
-        The vcf_file property function:
-            This function converts vcf_file to a property which reads in the
-            original file, adds a class field and writes the altered lines to
-            a new file. The new file is returned.
+        This function converts vcf_file to a property which reads in the
+        original file, adds a class field and writes the altered lines to a new
+        file. The new file is returned.
         """
         return self._vcf_file
 
     @vcf_file.setter
     def vcf_file(self, value):
         """
-        The vcf_file setter function:
-            This function updates the input sample vcf file with a new name and
-            adds a class identifier to the INFO field, the class is either
-            pathogenic or benign. Pathogenic for the clinvar variants and
-            benign for the pgpuk variants.
+        This function updates the input sample VCF file with a new name and
+        adds a class identifier to the INFO field, the class is either
+        pathogenic or benign. Pathogenic for the ClinVar variants and benign
+        for the pgpuk variants.
         """
         self._vcf_file = value[:-3] + "fixed.vcf"
         with open(value, "r") as file:
@@ -69,27 +69,24 @@ class Variants:
 
 class Settings:
     """
-    The Settings class:
-        This class reads in the exomiser yaml options file and converts it to
-        a python dictionary. The standard output options, and some analysis
-        related options are updated in the dictionary. This dictionary is
-        returned.
+    This class reads in the Exomiser YAML options file and converts it to a
+    Python dictionary. The standard output options, and some analysis related
+    options are updated in the dictionary. This dictionary is returned.
     """
 
     def __init__(
         self, yaml_file, vcf_file, hpo_term_ids, exomiser_output_name
     ):
         """
-        The initializer function:
-            This function creates a number of instance attributes:
-                yaml_file: a string of the full path to a yaml file with
-                           exomiser options.
-                vcf_file: a string of the full path to the vcf file that is
-                          processed by exomiser.
-                hpo_term_ids: a list of hpo terms to include in the exomiser
-                              options.
-                exomiser_output_name: the basename to use for the exomiser
-                                      result files.
+        This function creates a number of instance attributes:
+            yaml_file: a string of the full path to a YAML file with
+                       Exomiser options.
+            vcf_file: a string of the full path to the VCF file that is
+                      processed by exomiser.
+            hpo_term_ids: a list of hpo terms to include in the Exomiser
+                          options.
+            exomiser_output_name: the basename to use for the Exomiser
+                                  result files.
         """
         self.yaml_file = yaml_file
         self.vcf_file = vcf_file
@@ -99,28 +96,25 @@ class Settings:
     @property
     def yaml_file(self):
         """
-        The yaml_file property function:
-            This function converts yaml_file to a property which results in a
-            python object that is returned.
+        This function converts yaml_file to a property which results in a
+        Python object that is returned.
         """
         return self._yaml_file
 
     @yaml_file.setter
     def yaml_file(self, value):
         """
-        The yaml_file setter function:
-            This function reads in the yaml file provided by the user and
-            converts it to a python object.
+        This function reads in the YAML file provided by the user and converts
+        it to a Python object.
         """
         with open(value, "r") as file:
             self._yaml_file = yaml.safe_load(file)
 
     def fill_output_options(self):
         """
-        The fill_output_options function:
-            This function creates a basename for the output files if no name is
-            provided. Then the entries for the vcf sample, hpo ids and output
-            filename are filled. The updated options are returned.
+        This function creates a basename for the output files if no name is
+        provided. Then the entries for the VCF sample, hpo IDs and output
+        filename are filled. The updated options are returned.
         """
         if self.exomiser_output_name != None:
             pass
@@ -138,29 +132,28 @@ class Settings:
 
 class Exomiser:
     """
-    The Exomiser class:
-        This class is responsible for running exomiser on a range of minimal
-        priority scores. This is done by updating the yaml options file and
-        submitting singularity based exomiser jobs to a slurm system. Exomiser
-        is run in both FULL and PASS_ONLY mode for the same minimal priority
-        score in order to determine the pathogenic and benign variants.
+    This class is responsible for running Exomiser on a range of minimal
+    priority scores. This is done by updating the YAML options file and
+    submitting singularity based Exomiser jobs to a slurm system. Exomiser is
+    run in both FULL and PASS_ONLY mode for the same minimal priority score in
+    order to determine the pathogenic and benign variants.
 
-        This function creates a number of class attributes:
-            minimal_priority_score: a list of floats to use as minimal priority
-                                    score in exomiser.
-            exomiser_result_files: a list of folder paths for each
-                                         minimal priority score for both the
-                                         full and pass only modes, including
-                                         the file names.
-            exomiser_log_files: a list of full file paths to the log files for
-                                each minimal priority score in each exomiser
-                                mode.
-            yaml_file: a string with the full path to the yaml options file,
-                       this changes with each new minimal priority score.
-            exomiser_command: a string with both singularity and exomiser
-                              arguments to execute on the computer cluster.
-            log_file_exomiser_slurm: a string with the full path to the file
-                                     used by slurm to write logs to.
+    This function creates a number of class attributes:
+        minimal_priority_score: a list of floats to use as minimal priority
+                                score in exomiser.
+        exomiser_result_files: a list of folder paths for each
+                                     minimal priority score for both the
+                                     full and pass only modes, including
+                                     the file names.
+        exomiser_log_files: a list of full file paths to the log files for
+                            each minimal priority score in each Exomiser
+                            mode.
+        yaml_file: a string with the full path to the YAML options file,
+                   this changes with each new minimal priority score.
+        exomiser_command: a string with both singularity and Exomiser
+                          arguments to execute on the computer cluster.
+        log_file_exomiser_slurm: a string with the full path to the file
+                                 used by slurm to write logs to.
     """
 
     minimal_priority_score = []
@@ -183,26 +176,25 @@ class Exomiser:
         log_folder,
     ):
         """
-        The initializer function:
-            This function creates a number of instance attributes:
-                yaml_dictionary: dictionary version of the exomiser yaml
-                                 options file.
-                exomiser_output_path: a string with the full path to the output
-                                      folder for the exomiser results.
-                exomiser_output_name: a string with the basename to use for all
-                                      files produced by and for exomiser.
-                docker_container: the name for the docker container to use as
-                                  a base for running exomiser.
-                temp_folder: a string with the full path to the folder to use
-                             for temporary files.
-                exomiser_jar: a string with the full path to the jar file from
-                              exomiser.
-                vcf_file: a string with the full path to the vcf file to use as
-                          input to exomiser.
-                config_file: a string with the full path to the exomiser config
-                             file.
-                log_folder: a string with the full path to the folder to use as
-                            storage for the log files.
+        This function creates a number of instance attributes:
+            yaml_dictionary: dictionary version of the Exomiser YAML
+                             options file.
+            exomiser_output_path: a string with the full path to the output
+                                  folder for the Exomiser results.
+            exomiser_output_name: a string with the basename to use for all
+                                  files produced by and for exomiser.
+            docker_container: the name for the docker container to use as
+                              a base for running exomiser.
+            temp_folder: a string with the full path to the folder to use
+                         for temporary files.
+            exomiser_jar: a string with the full path to the jar file from
+                          exomiser.
+            vcf_file: a string with the full path to the VCF file to use as
+                      input to exomiser.
+            config_file: a string with the full path to the Exomiser config
+                         file.
+            log_folder: a string with the full path to the folder to use as
+                        storage for the log files.
         """
         self.yaml_dictionary = yaml_dictionary
         self.exomiser_output_path = exomiser_output_path
@@ -216,9 +208,8 @@ class Exomiser:
 
     def minimal_priority_range(self):
         """
-        The minimal_priority_range function:
-            This function creates a range of floats that will be tested as
-            minimal priority scores in the exomiser settings.
+        This function creates a range of floats that will be tested as minimal
+        priority scores in the Exomiser settings.
         """
         for i in numpy.arange(0.01, 1.0, 0.01):
             self.minimal_priority_score.append(float("%.2f" % i))
@@ -227,10 +218,8 @@ class Exomiser:
 
     def yaml_to_file(self):
         """
-        The yaml_to_file function:
-            This function writes the contents of a dictionary/yaml object to a
-            file and makes sure this uses the same basename as the output from
-            exomiser.
+        This function writes the contents of a dictionary/yaml object to a file
+        and makes sure this uses the same basename as the output from exomiser.
         """
         self.yaml_file = (
             self.yaml_dictionary["outputOptions"]["outputDirectory"]
@@ -243,9 +232,8 @@ class Exomiser:
 
     def singularity(self):
         """
-        The singularity function:
-            This function creates the singularity and exomiser command that
-            can run exomiser from the command line.
+        This function creates the singularity and Exomiser command that can run
+        Exomiser from the command line.
         """
         command = [
             "singularity",
@@ -272,12 +260,10 @@ class Exomiser:
 
     def sbatch(self, score, mode):
         """
-        The sbatch function:
-            This function creates and executes a sbatch command on a slurm
-            system. All requirements are filled, like a job name, log/error
-            locations and resource requirements. The wrap argument is used to
-            execute a cli tool, for which slurm will automatically create a
-            simple bash script.
+        This function creates and executes a sbatch command on a slurm system.
+        All requirements are filled, like a job name, log/error locations and
+        resource requirements. The wrap argument is used to execute a cli tool,
+        for which slurm will automatically create a simple bash script.
         """
         slurm_name = "exomiser_" + self.exomiser_output_name + "_" + str(score)
         log_directory = self.log_folder + "/" + mode
@@ -306,12 +292,11 @@ class Exomiser:
 
     def run_exomiser(self):
         """
-        The run_exomiser function:
-            This function calls a number of functions in order to start sbatch
-            scripts on slurm that run exomiser for a range of minimal priority
-            scores. These scores are also used to make the output from
-            exomiser unique and identifiable. Exomiser is run either in FULL
-            or PASS ONLY mode.
+        This function calls a number of functions in order to start sbatch
+        scripts on slurm that run Exomiser for a range of minimal priority
+        scores. These scores are also used to make the output from Exomiser
+        unique and identifiable. Exomiser is run either in FULL or PASS ONLY
+        mode.
         """
         self.minimal_priority_range()
         for mode in ["PASS_ONLY", "FULL"]:
@@ -354,9 +339,8 @@ class Exomiser:
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = "This script executes exomiser on a trainingset. It changes\
                    the minimal priority score for each run and organises the\
@@ -475,8 +459,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     user_arguments = parse_argvs()
     vcf = Variants(user_arguments.vcf_file)

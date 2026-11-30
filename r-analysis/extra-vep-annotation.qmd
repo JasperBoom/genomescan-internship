@@ -12,7 +12,7 @@ execute:
     echo: true
 ---
 
-# Load packages
+# Load Packages
 ```{r}
 #| warning: false
 
@@ -33,7 +33,7 @@ library("fANCOVA")
 library("caret")
 ```
 
-# Run document setup
+# Run Document Setup
 ```{r}
 #| warning: false
 
@@ -54,8 +54,8 @@ knitr::opts_chunk$set(
 theme_set(theme_bw())
 ```
 
-# UK Personal Genome project
-## Load dataset for individual FR07961001
+# UK Personal Genome Project
+## Load Dataset For Individual FR07961001
 ```{r}
 #| warning: false
 
@@ -68,7 +68,7 @@ FR07961001 <- read_tsv(
 )
 ```
 
-## Inspect & select data for individual FR07961001
+## Inspect And Select Data For Individual FR07961001
 ```{r}
 #| warning: false
 
@@ -97,11 +97,11 @@ FR07961001.format <- FR07961001.select |>
         var="Variation_id")
 ```
 
-# Clarify final thresholds
+# Clarify Final Thresholds
 ```{r}
 #| warning: false
 
-# These thresholds are based on 
+# These thresholds are based on
 THRESHOLDS <- data.frame(
     CADD_PHRED=17.18,
     CADD_RAW=1.654055,
@@ -111,7 +111,7 @@ THRESHOLDS <- data.frame(
 )
 ```
 
-# Apply tresholds to dataset
+# Apply Thresholds To Dataset
 ```{r}
 #| warning: false
 #| echo: false
@@ -157,7 +157,7 @@ FR07961001.thresholding.total.confusion.matrix <- confusionMatrix(
 FR07961001.thresholding.total.confusion.matrix
 ```
 
-# Use IMPACT as an extra filter on the pathogenic variants
+# Use IMPACT As An Extra Filter On The Pathogenic Variants
 ```{r}
 #| warning: false
 #| echo: false
@@ -174,10 +174,14 @@ FR07961001.extra.annotation.filter.confusion.matrix <- confusionMatrix(
 FR07961001.extra.annotation.filter.confusion.matrix
 ```
 
-# Output session information
+# Output Session Information
 ```{r}
 #| warning: false
 
 # Print the session info including packages and version used.
 sessionInfo()
 ```
+
+--------------------
+
+Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.

@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="benchmark"
 #SBATCH --mem=30G
@@ -15,11 +10,10 @@
 #SBATCH --partition=all
 
 download_variation_ids() {
-    # The download_variation_ids function:
-    #     This function contains examples of how to search the clinvar database
-    #     using a rest api, the first command retrieves pathogenic variation
-    #     ids for a specific diseaese (search term), the second retrieves the
-    #     record for a variation id.
+    # This function contains examples of how to search the ClinVar database
+    # using a REST API, the first command retrieves pathogenic variation
+    # IDs for a specific disease (search term), the second retrieves the
+    # record for a variation id.
     source /home/j.boom/miniconda3/bin/activate base
     wget \
         --verbose \
@@ -32,16 +26,15 @@ download_variation_ids() {
 }
 
 run_python_script() {
-    # The run_python_script function:
-    #     This function runs the python script benchmark.py.
-    #     The main subject is meningioma.
-    #     https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/
-    #     Brain tumours: astrocytomas,oligodendroglioma,glioblastoma,
-    #                    craniopharyngioma,ependymoma,medulloblastoma,glioma
-    #     Cancer in general: breast,prostate,lung,bronchus,colon,rectum,
-    #                        pancreas,cancer,tumour
+    # This function runs the Python script benchmark.py.
+    # The main subject is meningioma.
+    # https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/
+    # Brain tumours: astrocytomas,oligodendroglioma,glioblastoma,
+    #                craniopharyngioma,ependymoma,medulloblastoma,glioma
+    # Cancer in general: breast,prostate,lung,bronchus,colon,rectum,
+    #                    pancreas,cancer,tumour
     #
-    #     TODO #FIX THE FIRST VARIANT IS ON THE SAME LINE AS THE HEADERS IN VCF
+    # TODO #FIX THE FIRST VARIANT IS ON THE SAME LINE AS THE HEADERS IN VCF
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/benchmark.py \
         --giab "/mnt/titan/users/j.boom/data/giab/HG001_GRCh37_1_22_v4.2.1_benchmark.annotated.maxaf.vcf" \
@@ -54,17 +47,15 @@ run_python_script() {
 }
 
 main() {
-    # The main function:
-    #     This function calls all processing functions in correct order.
+    # This function calls all processing functions in correct order.
     run_python_script
     #download_variation_ids
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="i:vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         i)
             python_file=${OPTARG}
