@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="reference-download"
 #SBATCH --mem=10G
@@ -17,19 +12,17 @@
 genome_file="/mnt/titan/users/j.boom/tools/data/Homo_sapiens.GRCh37.dna.primary_assembly.chr.fa"
 
 add_chr_to_fasta() {
-    # The add_chr_to_fasta function:
-    #     This function adds a string "chr" at the start of each fasta record
-    #     in the genome fasta file.
-    #     https://okko73313.blogspot.com/2013/01/chromosome-names-with-chr-prefix-or.html
+    # This function adds a string "chr" at the start of each fasta record
+    # in the genome fasta file.
+    # https://okko73313.blogspot.com/2013/01/chromosome-names-with-chr-prefix-or.html
     cat ${genome_file} \
         | sed -r 's/^>/>chr/' \
         > "${genome_file::-3}.chr.fa"
 }
 
 download_genome() {
-    # The download_genome function:
-    #     This function downloads the reference genome fasta file.
-    #     It also decompresses the downloaded file.
+    # This function downloads the reference genome fasta file.
+    # It also decompresses the downloaded file.
     wget \
         --directory-prefix="/mnt/titan/users/j.boom/tools/data" \
         ftp://ftp.ensembl.org/pub/release-110/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
@@ -38,9 +31,8 @@ download_genome() {
 }
 
 create_dictionary() {
-    # The create_dictionary function:
-    #     This function creates a dictionary using the genome reference and
-    #     picard.
+    # This function creates a dictionary using the genome reference and
+    # picard.
     singularity \
         exec \
             --containall \
@@ -51,9 +43,8 @@ create_dictionary() {
 }
 
 create_genome_index() {
-    # The create_genome_index function:
-    #     This function creates an index using the genome reference and
-    #     samtools.
+    # This function creates an index using the genome reference and
+    # samtools.
     singularity \
         exec \
             --containall \
@@ -63,17 +54,15 @@ create_genome_index() {
 }
 
 get_annotation() {
-    # The get_annotation function:
-    #     This function downloads the gtf annotation file for humans.
+    # This function downloads the gtf annotation file for humans.
     wget \
         --directory-prefix="/mnt/titan/users/j.boom/tools/data" \
         ftp://ftp.ensembl.org/pub/release-110/gtf/homo_sapiens/Homo_sapiens.GRCh38.110.gtf.gz
 }
 
 create_annotation_index() {
-    # The create_annotation_index function:
-    #     This function downloads the gtfToGenePred software and uses it to
-    #     create and index for the gtf file.
+    # This function downloads the gtfToGenePred software and uses it to
+    # create and index for the gtf file.
     wget \
         --directory-prefix="/mnt/titan/users/j.boom/tools/data" \
         http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred
@@ -96,8 +85,7 @@ create_annotation_index() {
 }
 
 main() {
-    # The main function:
-    #     This function calls all processing functions in correct order.
+    # This function calls all processing functions in correct order.
     #add_chr_to_fasta
     #download_genome
     create_dictionary
@@ -106,11 +94,10 @@ main() {
     #create_annotation_index
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""

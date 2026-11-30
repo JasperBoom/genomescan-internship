@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="meningioma-test-set"
 #SBATCH --mem=200G
@@ -19,18 +14,16 @@
 INPUT_VCF="/mnt/flashblade01/scratch/j.boom/data/FR07961006.pathogenic.meningioma.vcf"
 
 run_monte_carlo_simulation() {
-    # The run_monte_carlo_simulation function:
-    #     This function uses a python script to run a Monte-Carlo simulation
-    #     on the ranked variants in order to determine the performance.
+    # This function uses a Python script to run a Monte-Carlo simulation
+    # on the ranked variants in order to determine the performance.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/monte-carlo-simulation.py \
         --tsv "/mnt/flashblade01/scratch/j.boom/data/FR07961006.ranking.tsv"
 }
 
 run_ranking() {
-    # The run_ranking function:
-    #     This function runs the python script that takes care of ranking the
-    #     variants in pathogenic order.
+    # This function runs the Python script that takes care of ranking the
+    # variants in pathogenic order.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/rank-variants.py \
         --phen2gene "/mnt/flashblade01/scratch/j.boom/phen2gene/meningioma.associated_gene_list" \
@@ -39,8 +32,7 @@ run_ranking() {
 }
 
 run_exomiser() {
-    # The run_exomiser function:
-    #     This function runs exomiser on the test dataset.
+    # This function runs Exomiser on the test dataset.
     singularity \
         exec \
             --containall \
@@ -58,17 +50,15 @@ run_exomiser() {
 }
 
 filter_vep() {
-    # The filter_vep function:
-    #     This function runs a python script to filter a vcf file annotated by
-    #     vep based on predetermined thresholds.
+    # This function runs a Python script to filter a VCF file annotated by
+    # VEP based on predetermined thresholds.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/filter-vep-vcf.py \
         --vcf "${INPUT_VCF::-3}fixed.sorted.annotated.vcf"
 }
 
 run_vep() {
-    # The run_vep function:
-    #     This function runs vep on the test dataset.
+    # This function runs VEP on the test dataset.
     singularity \
         exec \
             --containall \
@@ -92,8 +82,7 @@ run_vep() {
 }
 
 prepare_vcf_file() {
-    # The prepare_vcf_file function:
-    #     This function makes sure the test dataset is sorted and indexed.
+    # This function makes sure the test dataset is sorted and indexed.
     singularity \
         exec \
             --containall \
@@ -124,8 +113,7 @@ prepare_vcf_file() {
 }
 
 add_class_info() {
-    # The add_class_info function:
-    #     This function runs a python script to add class info to the vcf file.
+    # This function runs a Python script to add class info to the VCF file.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/prepare-exomiser-files.py \
         --vcf "${INPUT_VCF}" \
@@ -133,8 +121,7 @@ add_class_info() {
 }
 
 main() {
-    # The main function:
-    #     This function runs all processing function in correct order.
+    # This function runs all processing function in correct order.
     #add_class_info
     #prepare_vcf_file
     #run_vep
@@ -144,11 +131,10 @@ main() {
     run_monte_carlo_simulation
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""

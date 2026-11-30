@@ -1,71 +1,64 @@
-# GENOMESCAN docs HPC
-This file contains a description of the folders on the titan users mount.  
+# GenomeScan Internship docs HPC
+This file describes the original folders on the Titan users mount.
 The descriptions concern what files are in the folders or what operations were
 performed to generate the files.
 
-## clinvar-giab-data
-This folder contains subfolders with VEP tabular files based on vcf files
-collected from ClinVar. The folder name indicates what kind of cancer was used
-as search term in ClinVar. These files are used by the R scripts. It also
-contains a header vcf file, which is used to create new vcf files.
+## ClinVar And GIAB Data
+The `clinvar-giab-data/` folder contains subfolders with VEP tabular files
+based on VCF files collected from ClinVar. The folder name indicates which
+kind of cancer was used as a search term in ClinVar. These files are used by
+the R scripts. It also contains a VCF header used to create new VCF files.
 
-## data
+## Data
 This folder contains all files used for the R analysis and Exomiser analysis.
-So, the test data from the personal genome project uk (**pgpuk**), an
-annotated giab sample (**giab**), the input files for the vep plugins and
-reference (**vep**) and the clinvar download (**clinvar**). Additionally,
-**tsv** and **vcf** folders that contain uk personal genome vcf files combined
-with pathogenic variants and **pathogenic-variants** that contains vcf files
-used for most vcf files.
+This includes test data from the UK Personal Genome Project (`pgpuk/`), an
+annotated GIAB sample (`giab/`), input files for the VEP plugins and reference
+(`vep/`), and the ClinVar download (`clinvar/`). The `tsv/` and `vcf/` folders
+contain UK Personal Genome Project variants combined with pathogenic
+variants. The `pathogenic-variants/` folder contains the pathogenic VCF inputs.
 
-## errors & logs
-Simply the error and log output from sbatch commands for all things I submit.
-Are deleted regularly when doing tests.
+## Errors And Logs
+The `errors/` and `logs/` folders contain output from jobs submitted with
+`sbatch`. These files were regularly deleted during testing.
 
-## flashblade
-This folder contains all folders from flashblade, which were used to run vep,
-exomiser and the ranking scripts on a faster I/O system.
+## Flashblade
+This folder contains material from Flashblade, which was used to run VEP,
+Exomiser and the ranking scripts on a faster I/O system.
 
-## manual-clinvar
+## Manual ClinVar
 This folder contains the downloads from the ClinVar database.
 
-These are the full vcf files, both grch37 and grch38 and the xml version:
+These are the full VCF files for GRCh37 and GRCh38, and the XML version:
 - https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/
 - https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/
 - https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/
 
-Furthermore, a number of txt files that are created by some comparison
-commands in the script run-meningioma-variant.sh.
+It also contains text files created by comparison commands in
+[run-meningioma-variants.sh](../wrappers/run-meningioma-variants.sh).
 
 I stopped using these files on 2024-02-13.
 
-**clinvar_website_search** contains text files downloaded using the clinvar
-search bar, using the human phenotype ontology term for meningioma, the term
-"meningioma" itself and "meningiomas". The files with manual are gene names
-from these downloads extracted by hand instead of using awk, since I wasn't
-able to get awk to perform the right actions.
+The `clinvar_website_search/` folder contains text files downloaded using the
+ClinVar search bar, using the Human Phenotype Ontology term for meningioma,
+the term "meningioma" itself and "meningiomas". Files marked as manual
+contain gene names extracted by hand rather than with Awk.
 
-## snakemake-tutorial
-This folder has the data files for the snakemake tutorial:
+## Snakemake Tutorial
+This folder has the data files for the Snakemake tutorial:
 - https://snakemake.readthedocs.io/en/stable/tutorial/basics.html
 
-## tmp
-Just a folder to direct temporary files to, for example when running java
-based tools.
+## Temporary Files
+The `tmp/` folder holds temporary files, for example when running Java-based
+tools.
 
-## tools
+## Tools
 This folder contains a collection of subfolders mostly targeted at different
-simulation tools. The **data** folder contains reference files from ensembl.
+simulation tools. The `data/` folder contains reference files from Ensembl.
 
-The **simulated_data** contains output files from tests with neat. The rest are
-either install locations of tools or contain files required for running the
-tool.
+The `simulated_data/` folder contains output files from tests with NEAT.
+The remaining folders are tool installation locations or contain files
+required to run the tools.
 
-```text
-Copyright (C) 2025 Jasper Boom. All rights reserved.
+--------------------
 
-Proprietary and confidential. Unauthorized use, copying, modification,
-distribution, reverse engineering, disclosure, or creation of derivative
-works is strictly prohibited without prior written permission from
-Jasper Boom.
-```
+Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.

@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Compare ranked variants shared by two, three or four family members.
+
+Prerequisites:
+- Python with pandas.
+"""
+
+# Imports
 import argparse
 import pandas as pd
 
 
 def find_common_rows_two(files, common_identifiers, family, output_folder):
+    """
+    Write shared variant rows for two family members, sorted by variant score,
+    with their original row numbers.
+    """
     common_rows = []
     for identifier in common_identifiers:
         row1 = files[0][files[0]["ID"] == identifier].iloc[0]
@@ -44,6 +50,10 @@ def find_common_rows_two(files, common_identifiers, family, output_folder):
 
 
 def find_common_rows_three(files, common_identifiers, family, output_folder):
+    """
+    Write shared variant rows for three family members, sorted by variant
+    score, with their original row numbers.
+    """
     common_rows = []
     for identifier in common_identifiers:
         row1 = files[0][files[0]["ID"] == identifier].iloc[0]
@@ -80,6 +90,10 @@ def find_common_rows_three(files, common_identifiers, family, output_folder):
 
 
 def find_common_rows_four(files, common_identifiers, family, output_folder):
+    """
+    Write shared variant rows for four family members, sorted by variant
+    score, with their original row numbers.
+    """
     common_rows = []
     for identifier in common_identifiers:
         row1 = files[0][files[0]["ID"] == identifier].iloc[0]
@@ -116,6 +130,9 @@ def find_common_rows_four(files, common_identifiers, family, output_folder):
 
 
 def intersect(files):
+    """
+    Return the row identifiers present in every input dataframe.
+    """
     common_identifiers = set(files[0]["ID"])
     for file in files[1:]:
         common_identifiers.intersection_update(set(file["ID"]))
@@ -123,6 +140,10 @@ def intersect(files):
 
 
 def load_files(file_one, file_two, file_three=None, file_four=None):
+    """
+    Read two to four ranked TSV files and add row numbers and identifiers.
+    Each identifier is a tuple of the original row values.
+    """
     df_one = pd.read_csv(file_one, sep="\t")
     df_one["ROW_NUM"] = df_one.index + 1
     df_one["ID"] = df_one.drop(columns=["ROW_NUM"]).apply(
@@ -158,9 +179,8 @@ def load_files(file_one, file_two, file_three=None, file_four=None):
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = ""
     epilog = "This python script has no dependencies"
@@ -237,8 +257,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     user_arguments = parse_argvs()
     if (

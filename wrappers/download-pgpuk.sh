@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="download-pgpuk"
 #SBATCH --mem=30G
@@ -15,8 +10,7 @@
 #SBATCH --partition=all
 
 download_files() {
-    # The download_files function:
-    #     This function contains wget commands for downloading the PGP-UK data.
+    # This function contains wget commands for downloading the PGP-UK data.
 
     ## FR07961005
     ## https://www.ebi.ac.uk/ena/browser/view/ERZ389534&display
@@ -98,7 +92,7 @@ download_files() {
     wget \
         -nc \
         ftp://ftp.sra.ebi.ac.uk/vol1/ERZ389/ERZ389528/FR07961002.pass.recode.vcf.gz.tbi
-    
+
     ## FR07961007
     ## https://www.ebi.ac.uk/ena/browser/view/ERZ389526&display
     wget \
@@ -119,16 +113,14 @@ download_files() {
 }
 
 main() {
-    # The main function:
-    #     This function calls all processing functions in correct order.
+    # This function calls all processing functions in correct order.
     download_files
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="i:vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         i)
             python_file=${OPTARG}

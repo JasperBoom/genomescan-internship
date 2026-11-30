@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="family-data"
 #SBATCH --mem=100G
@@ -15,9 +10,8 @@
 #SBATCH --partition=all
 
 run_check_family_variants() {
-    # The run_check_family_variants function:
-    #     This function runs the python script check-family-variants to
-    #     investigate common variants in the two families.
+    # This function runs the Python script check-family-variants to
+    # investigate common variants in the two families.
     INPUT_DIR="/mnt/flashblade01/scratch/j.boom/data/family/results/"
     source /home/j.boom/miniconda3/bin/activate base
 
@@ -50,9 +44,8 @@ run_check_family_variants() {
 }
 
 run_ranking() {
-    # The run_ranking function:
-    #     This function runs the python script that takes care of ranking the
-    #     variants in pathogenic order.
+    # This function runs the Python script that takes care of ranking the
+    # variants in pathogenic order.
     INPUT_DIR="/mnt/flashblade01/scratch/j.boom/data/family/results"
     source /home/j.boom/miniconda3/bin/activate base
 
@@ -66,8 +59,7 @@ run_ranking() {
 }
 
 run_exomiser() {
-    # The run_exomiser function:
-    #     This function runs exomiser on the datasets.
+    # This function runs Exomiser on the datasets.
     VCF="/mnt/flashblade01/scratch/j.boom/data/family/103937-026-022-17028318.hard-filtered.sorted.annotated.vep.filtered.vcf"
     singularity \
         exec \
@@ -86,9 +78,8 @@ run_exomiser() {
 }
 
 filter_vep() {
-    # The filter_vep function:
-    #     This function runs a python script to filter a vcf file annotated by
-    #     vep based on predetermined thresholds.
+    # This function runs a Python script to filter a VCF file annotated by
+    # VEP based on predetermined thresholds.
     source /home/j.boom/miniconda3/bin/activate base
     INPUT_DIR="/mnt/flashblade01/scratch/j.boom/data/family"
 
@@ -100,8 +91,7 @@ filter_vep() {
 }
 
 run_vep() {
-    # The run_vep function:
-    #     This function runs vep on the datasets.
+    # This function runs VEP on the datasets.
     INPUT_DIR="/mnt/flashblade01/scratch/j.boom/data/family"
 
     for VCF in "${INPUT_DIR}"/*.hard-filtered.sorted.vcf;
@@ -130,8 +120,7 @@ run_vep() {
 }
 
 prepare_vcf_file() {
-    # The prepare_vcf_file function:
-    #     This function makes sure the datasets are sorted and indexed.
+    # This function makes sure the datasets are sorted and indexed.
     INPUT_DIR="/mnt/flashblade01/scratch/j.boom/data/family"
 
     for VCF in "${INPUT_DIR}"/*.hard-filtered.vcf;
@@ -167,8 +156,7 @@ prepare_vcf_file() {
 }
 
 main() {
-    # The main function:
-    #     This function runs all processing function in correct order.
+    # This function runs all processing function in correct order.
     #prepare_vcf_file
     #run_vep
     #filter_vep
@@ -177,11 +165,10 @@ main() {
     run_check_family_variants
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""

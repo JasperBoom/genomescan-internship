@@ -1,65 +1,80 @@
-# GENOMESCAN-INTERNSHIP CHANGELOG
+# GenomeScan Internship CHANGELOG
 ## [Unreleased]
 ### Development build
 #### Added
-- Add files, scripts and workflow for the snakemake tutorial.
-- Add scripts for testing a bunch of simulation tools.
-  - pgsim
-  - genebreaker
-- Add test scripts for exomizer.
-- Add test scripts for neat (3.4 & 4.0) and phen2gene.
-- Add scripts for python and snakemake code formatting.
-- Add scripts for converting mysql dump to sqlite.
-- Add a python script for generating benchmarking vcf files. These include
-  both pathogenic variants (based on ids) and benign variants (based on
+- Add documentation indexes and file overviews for the Python utilities,
+  wrappers, Quarto analyses, container recipes and Exomiser configuration.
+- Add the shared Makefile helpers and a development environment file.
+- Add files, scripts and a workflow for the Snakemake tutorial.
+- Add scripts for testing simulation tools.
+  - `pgsim`
+  - `genebreaker`
+- Add test scripts for Exomiser.
+- Add test scripts for NEAT (3.4 and 4.0) and Phen2Gene.
+- Add scripts for Python and Snakemake code formatting.
+- Add scripts for converting a MySQL dump to SQLite.
+- Add a Python script for generating benchmark VCF files. These include
+  both pathogenic variants (based on IDs) and benign variants (based on
   allele frequency).
-- Add scripts that download reference files, run picard for indexing, setup
-  an interactive slurm job, format both python and snake files to known
-  standards and add the python script from fathmm with a test to convert it
-  to using sqlite3.
-- Add a python script that runs exomiser with different settings in order
+- Add scripts that download reference files, run Picard for indexing, set up
+  an interactive Slurm job and format Python and Snakemake files. Add the
+  FATHMM Python script with a test for converting it to SQLite.
+- Add a Python script that runs Exomiser with different settings in order
   to determine the optimal threshold.
-- Add a README for the python scripts.
-- Added an object oriented programming tutorial for python, followed the steps.
-- A Makefile with some helpfull commands.
+- Add a README for the Python scripts.
+- Add an object-oriented programming tutorial for Python.
+- Add a Makefile with helpful commands.
 
 #### Changed
-- Restructure folders and files for the snakemake tutorial.
-- Modify neat script and add a script for vep annotation.
-- Move main data files to new location on hpc and adjust file paths.
+- Align documentation headings, tables, licence notices and British English
+  with the shared repository style.
+- Use the shared proprietary licence, including third-party exclusions and
+  the updated contact address.
+- Replace the root environment file with a relative link to `.env-dev`,
+  preserving its existing configuration values and formatter versions.
+- Standardise Python docstrings, shell comments and configuration formatting
+  without changing analysis settings, commands or output formats.
+- Align Snakefmt with the shared 79-character line length and retain the
+  repository's version target.
+- Adjust nested f-string quotes so the ranking script can be parsed by the
+  existing formatter without changing the resulting strings.
+- Add licence footers and consistent headings to the Quarto notebooks while
+  preserving their executable R chunks and sample-based filenames.
+- Restructure folders and files for the Snakemake tutorial.
+- Modify the NEAT script and add a script for VEP annotation.
+- Move main data files to a new location on the HPC and adjust file paths.
   - New location: /mnt/titan/users/j.boom
-- Checked formatting for all files, also include test vcf files.
+- Check formatting for all files, including test VCF files.
 - Split the old Quarto document into two, the first looking into the ClinVar
   and GIAB test dataset. The second looking into the combination of the
   previously mentioned dataset and two individuals from the UK Personal Genome
   project.
-- Remove time limit from all bash scripts.
+- Remove the time limit from all Bash scripts.
 - Update the R analysis with fully annotated plots.
 - Remove scripts that were either unfinished and not needed or scripts that
   were replaced by others.
-- R analysis scripts now consist of 3 files for testing different
-  giab/clinvar test sets, a few scripts looking at the uk personal genome
-  project and clinvar combo and scripts testing the thresholds.
-- Removed the test data folder from the repo because the data was starting to
+- R analysis scripts now consist of three files for testing different
+  GIAB/ClinVar test sets, scripts combining UK Personal Genome Project and
+  ClinVar data, and scripts testing the thresholds.
+- Remove the test data folder from the repo because the data was starting to
   become too big.
-- Organise the r-scripts to include only useful code, also look into adding
-  extra vep annotation as possible filter.
-- Convert exomiser script to multiple OOP scripts, including a script to
+- Organise the R scripts to include only useful code and investigate extra
+  VEP annotation as a possible filter.
+- Convert the Exomiser script to multiple OOP scripts, including a script to
   visualise the ROC plot.
 - Finish scripts for Exomiser thresholding.
 - Update paths to files on HPC.
-- Finish python script that determines feature weights for final ranking.
+- Finish the Python script that determines feature weights for final ranking.
 - Major rework of the repository structure and files.
-- Update all documentation to reflect the new structure and files and 
+- Update all documentation to reflect the new structure and files and
   the content of the internship.
 
 #### Notes
+- HPC paths and external data requirements still reflect the internship
+  environment. The unification does not execute or certify the pipelines.
+- Preserve the GenomeScan logo, generated rule graph and existing
+  third-party and co-author credits.
 
-```text
-Copyright (C) 2025 Jasper Boom. All rights reserved.
+--------------------
 
-Proprietary and confidential. Unauthorized use, copying, modification,
-distribution, reverse engineering, disclosure, or creation of derivative
-works is strictly prohibited without prior written permission from
-Jasper Boom.
-```
+Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.

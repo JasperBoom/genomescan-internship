@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="training-test-subsets"
 #SBATCH --mem=10G
@@ -15,10 +10,9 @@
 #SBATCH --partition=all
 
 run_script() {
-    # The run_script function:
-    #     This function runs the training-test-subsets python script which
-    #     creates training and test sets used for thresholding in variant
-    #     filtering.
+    # This function runs the training-test-subsets Python script which
+    # creates training and test sets used for thresholding in variant
+    # filtering.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/training-test-subsets.py \
         --output "/mnt/titan/users/j.boom/data/vcf/" \
@@ -28,16 +22,14 @@ run_script() {
 }
 
 main() {
-    # The main function:
-    #     This function calls all processing functions in correct order.
+    # This function calls all processing functions in correct order.
     run_script
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="i:vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         i)
             python_file=${OPTARG}

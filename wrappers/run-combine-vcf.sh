@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="combine-vcf"
 #SBATCH --mem=30G
@@ -15,9 +10,8 @@
 #SBATCH --partition=all
 
 run_combine() {
-    # The run_replace function:
-    #     This function calls the combine-vcf python script which
-    #     combines two vcf files based on the IDs found in a tabular file.
+    # This function calls the combine-vcf Python script which
+    # combines two VCF files based on the IDs found in a tabular file.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/combine-vcf.py \
         --benign "/mnt/titan/users/j.boom/data/pgpuk/FR07961001/FR07961001.pass.recode.vcf" \
@@ -28,16 +22,14 @@ run_combine() {
 }
 
 main() {
-    # The main function:
-    #     This function calls all processing functions in correct order.
+    # This function calls all processing functions in correct order.
     run_combine
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="i:vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         i)
             python_file=${OPTARG}

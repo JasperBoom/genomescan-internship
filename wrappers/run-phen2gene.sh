@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="phen2gene"
 #SBATCH --mem=10G
@@ -15,9 +10,8 @@
 #SBATCH --partition=all
 
 run_phen2gene() {
-    # The run_phen2gene function:
-    #     This function runs Phen2Gene using a customized container build for
-    #     GenomeScan.
+    # This function runs Phen2Gene using a customized container build for
+    # GenomeScan.
     singularity \
         exec \
             --containall \
@@ -33,16 +27,14 @@ run_phen2gene() {
 }
 
 main() {
-    # The main function:
-    #     This function runs all processing function in correct order.
+    # This function runs all processing function in correct order.
     run_phen2gene
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""

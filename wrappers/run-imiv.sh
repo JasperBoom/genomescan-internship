@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="imiv"
 #SBATCH --mem=10G
@@ -15,13 +10,12 @@
 #SBATCH --partition=all
 
 run_script() {
-    # The run_script function:
-    #     This function runs the imiv script on all vcf files in the specified
-    #     folder. This inserts a meningioma pathogenic variant, sorts the vcf
-    #     file, compresses it and creates an index. The additional parts like
-    #     compression and indexing do not yet work.
-    #     This script is aimed at using patient data from GenomeScan, which
-    #     includes a stats file part of the DRAGEN pipeline.
+    # This function runs the imiv script on all VCF files in the specified
+    # folder. This inserts a meningioma pathogenic variant, sorts the VCF
+    # file, compresses it and creates an index. The additional parts like
+    # compression and indexing do not yet work.
+    # This script is aimed at using patient data from GenomeScan, which
+    # includes a stats file part of the DRAGEN pipeline.
     source /home/j.boom/miniconda3/bin/activate base
     for file in /mnt/titan/users/j.boom/data/vcf/*.vcf;
     do
@@ -34,16 +28,14 @@ run_script() {
 }
 
 main() {
-    # The main function:
-    #     This function calls all processing functions in correct order.
+    # This function calls all processing functions in correct order.
     run_script
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="i:vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         i)
             python_file=${OPTARG}

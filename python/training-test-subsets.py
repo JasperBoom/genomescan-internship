@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Split pathogenic variants and combine the subsets with training and test sample
+VCFs.
+
+Prerequisites:
+- Python; only standard-library modules are required.
+"""
+
+# Imports
 import argparse
 import os
 import random
@@ -20,11 +23,10 @@ def create_combined_file(
     output_name,
 ):
     """
-    The create_combined_file function:
-        This function writes the variants to a new file. First a check is done
-        on the output location, to make sure the new file does not yet exist.
-        Then a new file is created, the headers from the pathogenic vcf file
-        are appended, then the actual variants and finally the benign variants.
+    This function writes the variants to a new file. First a check is done on
+    the output location, to make sure the new file does not yet exist. Then a
+    new file is created, the headers from the pathogenic VCF file are appended,
+    then the actual variants and finally the benign variants.
     """
     try:
         os.remove(output_location + output_name)
@@ -45,11 +47,10 @@ def create_combined_file(
 
 def create_subsets(clinvar_file):
     """
-    The create_subsets function:
-        This function reads in the clinvar vcf file containing pathogenic
-        variants, the header lines are skipped based on the # symbol, the other
-        lines are saved in a list. This list is shuffled randomly. After which
-        the list is split in two and returned.
+    This function reads in the ClinVar VCF file containing pathogenic variants,
+    the header lines are skipped based on the # symbol, the other lines are
+    saved in a list. This list is shuffled randomly. After which the list is
+    split in two and returned.
     """
     variant_lines = []
     with open(clinvar_file, "r") as file:
@@ -67,10 +68,9 @@ def create_subsets(clinvar_file):
 
 def extract_header(clinvar_file):
     """
-    The extract_header function:
-        This function reads in the clinvar vcf file containing pathogenic
-        variants, to then only save the lines part of the vcf header to a list.
-        This list is returned.
+    This function reads in the ClinVar VCF file containing pathogenic variants,
+    to then only save the lines part of the VCF header to a list. This list is
+    returned.
     """
     header_lines = []
     with open(clinvar_file, "r") as file:
@@ -84,9 +84,8 @@ def extract_header(clinvar_file):
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = "A python script for creating vcf subsets and combines\
                    the uk personal genome project individuals with clinvar\
@@ -143,8 +142,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     user_arguments = parse_argvs()
     vcf_header = extract_header(user_arguments.pathogenic_variants)

@@ -1,27 +1,28 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Filter VEP-annotated variants using annotation score thresholds.
+
+Prerequisites:
+- Python with cyvcf2.
+"""
+
+# Imports
 import argparse
 from cyvcf2 import VCF
 
 
 class VEP:
     """
-    The VEP class:
-        This class takes care of filtering a vcf file based on VEP annotation.
-        The variants that pass all filters are written to a new file.
+    This class takes care of filtering a VCF file based on VEP annotation. The
+    variants that pass all filters are written to a new file.
 
-        This function creates a number of class attributes:
-            vep_annotation = a list of strings with the names of each bit of
-                             annotation that VEP could add to a variant.
-            score_names = a list of strings with the names of the annotation
-                          scores that are used for the filtering.
+    This function creates a number of class attributes:
+        vep_annotation = a list of strings with the names of each bit of
+                         annotation that VEP could add to a variant.
+        score_names = a list of strings with the names of the annotation
+                      scores that are used for the filtering.
     """
 
     vep_annotation = [
@@ -64,13 +65,12 @@ class VEP:
 
     def __init__(self, vcf_file, output_name, vep_thresholds):
         """
-        The initializer function:
-            This function creates an instance attribute:
-                vcf = the input vcf file that needs to be filtered.
-                output = a string to use as the output name of the filtered vcf
-                         file.
-                thresholds = a list of floats to use as thresholds for the
-                             annotation scores.
+        This function creates an instance attribute:
+            vcf = the input VCF file that needs to be filtered.
+            output = a string to use as the output name of the filtered VCF
+                     file.
+            thresholds = a list of floats to use as thresholds for the
+                         annotation scores.
         """
         self.vcf = vcf_file
         self.output = output_name
@@ -79,29 +79,25 @@ class VEP:
     @property
     def vcf(self):
         """
-        The vcf property function:
-            This function converts vcf to a property which results
-            in a cyvcf2 object that is returned.
+        This function converts VCF to a property which results in a cyvcf2
+        object that is returned.
         """
         return self._vcf
 
     @vcf.setter
     def vcf(self, value):
         """
-        The vcf setter function:
-            This function reads in a vcf file using the cyvcf2 module.
+        This function reads in a VCF file using the cyvcf2 module.
         """
         self._vcf = VCF(value)
 
     def filter_vep(self):
         """
-        The filter_vep function:
-            This function filters a vcf file. It opens a new file, then loops
-            through all variants in the input vcf file. It collects the
-            annotation scores of interest, applies the input thresholds, and
-            checks the final class (if all 5 scores are present). Any variants
-            called pathogenic or with too few annotation scores are written to
-            the new file.
+        This function filters a VCF file. It opens a new file, then loops
+        through all variants in the input VCF file. It collects the annotation
+        scores of interest, applies the input thresholds, and checks the final
+        class (if all 5 scores are present). Any variants called pathogenic or
+        with too few annotation scores are written to the new file.
         """
         with open(self.output, "w") as file_out:
             file_out.write(self.vcf.raw_header)
@@ -135,11 +131,9 @@ class VEP:
 
     def create_confusion_matrix(self):
         """
-        The create_confusion_matrix function:
-            This function is used to calculate the metrics for a confusion
-            matrix, using the new first filtering method (where variants
-            missing annotation scores are kept for Exomiser instead of
-            removed).
+        This function is used to calculate the metrics for a confusion matrix,
+        using the new first filtering method (where variants missing annotation
+        scores are kept for Exomiser instead of removed).
         """
         total_variants = 0
         unknown_variants = 0
@@ -197,9 +191,8 @@ class VEP:
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = "This python script is used to filter a VEP annotated vcf\
                    file based on input thresholds, the variants that pass the\
@@ -239,8 +232,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     user_arguments = parse_argvs()
     output_file = user_arguments.vcf_file[:-3] + "vep.filtered.vcf"

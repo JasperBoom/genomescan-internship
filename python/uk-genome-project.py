@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Combine selected UK Personal Genome Project and ClinVar annotations into a
+deduplicated TSV.
+
+Prerequisites:
+- Python with NumPy, pandas and Requests.
+"""
+
+# Imports
 import argparse
 import json
 import requests
@@ -16,9 +19,8 @@ import pandas as pd
 
 def extract_annotation(file):
     """
-    The extract_annotation function:
-        This function selects the columns of interest containing just the
-        annotation added by vep.
+    This function selects the columns of interest containing just the
+    annotation added by vep.
     """
     column_names = [
         "Uploaded_variation",
@@ -39,10 +41,9 @@ def replace_clinvar_column(
     file, clinvar_file, skip, clinvar_skip, output_file
 ):
     """
-    The replace_clinvar_column file:
-        This function reads in the truth set created using clinvar and
-        benchmark.py. The uk personal genome variant set is converted to purely
-        benign variants. These two tables are then merged and written to a file.
+    This function reads in the truth set created using ClinVar and
+    benchmark.py. The uk personal genome variant set is converted to purely
+    benign variants. These two tables are then merged and written to a file.
     """
     truth_set = extract_annotation(
         read_tabular(
@@ -70,9 +71,8 @@ def replace_clinvar_column(
 
 def read_tabular(path, skip):
     """
-    The read_tabular function:
-        This function reads in a tabular file, skips the number of rows
-        indicated by "skip" and converts dash values tot nan.
+    This function reads in a tabular file, skips the number of rows indicated
+    by "skip" and converts dash values tot nan.
     """
     file = pd.read_table(
         path,
@@ -87,9 +87,8 @@ def read_tabular(path, skip):
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = "This python script combines an individuals tsv file with\
                    pathogenic variants extracted from clinvar. This combined\
@@ -157,8 +156,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     user_arguments = parse_argvs()
     variant_file = read_tabular(

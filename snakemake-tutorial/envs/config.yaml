@@ -1,17 +1,12 @@
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 samples:
-  A: "data/samples/A.fastq"
-  B: "data/samples/B.fastq"
-  C: "data/samples/C.fastq"
+  A: data/samples/A.fastq
+  B: data/samples/B.fastq
+  C: data/samples/C.fastq
 prior_mutation_rate:
-  default: "1.1e-3"
+  default: '1.1e-3'
 directories:
-  input: "/mnt/titan/users/j.boom/snakemake-tutorial"
-  output: "/home/j.boom/develop/genomescan/snakemake-tutorial/results"
-  script: "/home/j.boom/develop/genomescan/snakemake-tutorial"
+  input: /mnt/titan/users/j.boom/snakemake-tutorial
+  output: /home/j.boom/develop/genomescan/snakemake-tutorial/results
+  script: /home/j.boom/develop/genomescan/snakemake-tutorial
