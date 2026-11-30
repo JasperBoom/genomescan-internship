@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Create benchmark VCFs from ClinVar pathogenic variants and VEP-annotated GIAB
+variants.
+
+Prerequisites:
+- Python with NumPy and Requests.
+"""
+
+# Imports
 import argparse
 import json
 import requests
@@ -22,10 +25,9 @@ def write_output(
     header,
 ):
     """
-    The write_output function:
-        This function gets the output locations for three files. All variants
-        including a correct vcf header are written to all_output. The other
-        two output files contain the described subsets (pathogenic or benign).
+    This function gets the output locations for three files. All variants
+    including a correct VCF header are written to all_output. The other two
+    output files contain the described subsets (pathogenic or benign).
     """
     with (
         open(all_output, "a") as all,
@@ -47,12 +49,11 @@ def write_output(
 
 def collect_benign_variants(giab, gene_symbols, info_field):
     """
-    The collect_benign_variants function:
-        This function uses the giab vcf file to collect variants located on the
-        same genes as where the pathogenic variants are found. These variants
-        need to have an allele frequency of atleast 0.05. They are stored in a
-        list which is returned. The info starting from column 6 is replaced by a
-        default place holder which mirrors standard dragen output.
+    This function uses the GIAB VCF file to collect variants located on the
+    same genes as where the pathogenic variants are found. These variants need
+    to have an allele frequency of at least 0.05. They are stored in a list
+    which is returned. The info starting from column 6 is replaced by a default
+    place holder which mirrors standard dragen output.
     """
     variants = []
     with open(giab, "r") as file:
@@ -79,11 +80,10 @@ def collect_benign_variants(giab, gene_symbols, info_field):
 
 def collect_pathogenic_variants(ids, clinvar, info_field):
     """
-    The collect_pathogenic_variants function:
-        This function uses the variation ids to collect vcf entries from the
-        clinvar vcf. These variants are stored in a list and returned. The
-        info starting from column 6 is replaced by a default place holder which
-        mirrors standard dragen output.
+    This function uses the variation IDs to collect VCF entries from the
+    ClinVar vcf. These variants are stored in a list and returned. The info
+    starting from column 6 is replaced by a default place holder which mirrors
+    standard dragen output.
     """
     variants = []
     with open(clinvar, "r") as file:
@@ -101,10 +101,9 @@ def collect_pathogenic_variants(ids, clinvar, info_field):
 
 def collect_gene_symbol(id):
     """
-    The collect_gene_symbol function:
-        This function recieves a clinvar variation id, which is used as query
-        in the clinvar rest api. The results are used to isolate the gene
-        symbol which is returned.
+    This function receives a ClinVar variation id, which is used as query in
+    the ClinVar REST api. The results are used to isolate the gene symbol which
+    is returned.
     """
     request = requests.get(
         "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id="
@@ -117,12 +116,11 @@ def collect_gene_symbol(id):
 
 def collect_pathogenic_ids(disease_groups):
     """
-    The collect_pathogenic_ids function:
-        This function uses clinvars rest api to first collect all variation ids
-        of variants that are designated as pathogenic of the disease groups
-        specified by the user. These ids are then send to the
-        collect_gene_symbol function. Both the ids and gene symbols are
-        collected in lists, which are deduplicated and returned.
+    This function uses clinvars REST API to first collect all variation IDs of
+    variants that are designated as pathogenic of the disease groups specified
+    by the user. These IDs are then send to the collect_gene_symbol function.
+    Both the IDs and gene symbols are collected in lists, which are
+    deduplicated and returned.
     """
     variation_ids = []
     gene_symbols = []
@@ -144,9 +142,8 @@ def collect_pathogenic_ids(disease_groups):
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = "A python script for generating test vcf files. This uses\
                    clinvar variation ids of known pathogenic variants, a\
@@ -233,8 +230,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     default_info_field = (
         "24.24\tPASS\tAC=2;AF=1.000;AN=2;DP=250;FS=0.000;"

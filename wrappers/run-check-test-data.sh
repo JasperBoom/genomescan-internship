@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="check-test-data"
 #SBATCH --mem=100G
@@ -15,10 +10,9 @@
 #SBATCH --partition=all
 
 run_check_test_data() {
-    # The run_check_test_data function:
-    #     This function runs the python script check-test-dataset-variants to
-    #     investigate variants in the test dataset and create a confusion
-    #     matrix.
+    # This function runs the Python script check-test-dataset-variants to
+    # investigate variants in the test dataset and create a confusion
+    # matrix.
     INPUT_DIR="/mnt/flashblade01/scratch/j.boom/data/"
     source /home/j.boom/miniconda3/bin/activate base
 
@@ -29,16 +23,14 @@ run_check_test_data() {
 }
 
 main() {
-    # The main function:
-    #     This function runs all processing function in correct order.
+    # This function runs all processing function in correct order.
     run_check_test_data
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""

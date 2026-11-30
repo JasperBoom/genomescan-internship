@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Plot ROC curves and select a priority-score threshold from Exomiser
+classification results.
+
+Prerequisites:
+- Python with Matplotlib, NumPy and pandas.
+"""
+
+# Imports
 import argparse
 import glob
 import multiprocessing
@@ -18,54 +21,46 @@ import pandas as pd
 
 class Data:
     """
-    The Collect class:
-        This class reads in a tsv file using pd and calculates true
-        positive, true negative, false positive nad false negative metrics.
-        It also contains a function to generate a confusion matrix plot and
-        retrieve the minimal priority score that was used by exomiser.
+    Read a TSV file with pandas and calculate true positive, true negative,
+    false positive and false negative counts. Retrieve the minimal priority
+    score used by Exomiser from the input filename.
 
-        This function creates a number of class attributes:
-            file_path = an empty string that is filled with the full path to
-                        the input tsv file.
+    This function creates a number of class attributes:
+        file_path = an empty string that is filled with the full path to
+                    the input TSV file.
     """
 
     file_path = ""
 
     def __init__(self, tsv_file):
         """
-        The initializer function:
-            This function creates an instance attribute:
-                tsv_file = a tsv file with exomiser annotation and class info
-                           originating from a vcf file.
+        This function creates an instance attribute:
+            tsv_file = a TSV file with Exomiser annotation and class info
+                       originating from a VCF file.
         """
         self.tsv_file = tsv_file
 
     @property
     def tsv_file(self):
         """
-        The vcf_collection property function:
-            This function converts tsv_file to a property which results
-            in a pd dataframe.
+        This function converts tsv_file to a property which results in a pd
+        dataframe.
         """
         return self._tsv_file
 
     @tsv_file.setter
     def tsv_file(self, value):
         """
-        The tsv_file setter function:
-            This function reads in a tsv file and converts it into a pd
-            dataframe.
+        This function reads in a TSV file and converts it into a pd dataframe.
         """
         self.file_path = value
         self._tsv_file = pd.read_csv(value, sep="\t")
 
     def calculate_metrics(self):
         """
-        The calculate_metrics function:
-            This function calculates the true positive, true negative, false
-            positive and false negative metrics based on the predicted and
-            known class information in the dataframe. This is returned in a
-            list.
+        This function calculates the true positive, true negative, false
+        positive and false negative metrics based on the predicted and known
+        class information in the dataframe. This is returned in a list.
         """
         TP = (
             (self.tsv_file["PREDICTED_CLASS"] == "Pathogenic")
@@ -87,28 +82,26 @@ class Data:
 
     def get_minimal_priority_score(self):
         """
-        The get_minimal_priority_score function:
-            This function used the file path of the input tsv file and isolates
-            the minimal priority score in the file name. This is returned.
+        This function used the file path of the input TSV file and isolates the
+        minimal priority score in the file name. This is returned.
         """
         return self.file_path.split("/")[-1].strip(".tsv").split("_")[-1]
 
 
 class ReceiverOperatorCurve:
     """
-    The ReceiverOperatorCurve class:
-        This class creates an ROC plot including an AUC for the input
-        dictionary of confusion matrices. The ROC plot is written to a png file.
+    This class creates an ROC plot including an AUC for the input dictionary of
+    confusion matrices. The ROC plot is written to a png file.
 
-        This function creates a number of class attributes:
-            tpr_dict = an empty dictionary that will store the true positive
-                       rates with the minimal priority score as key.
-            fpr_dict = an empty dictionary that will store the false positive
-                       rates with the minimal priority score as key.
-            tpr_values = a flattened list version of tpr_dict.
-            fpr_values = a flattened list version of fpr_dict.
-            thresholds = a list of thresholds.
-            optimal_threshold = the threshold with the optimal tpr and fpr.
+    This function creates a number of class attributes:
+        tpr_dict = an empty dictionary that will store the true positive
+                   rates with the minimal priority score as key.
+        fpr_dict = an empty dictionary that will store the false positive
+                   rates with the minimal priority score as key.
+        tpr_values = a flattened list version of tpr_dict.
+        fpr_values = a flattened list version of fpr_dict.
+        thresholds = a list of thresholds.
+        optimal_threshold = the threshold with the optimal tpr and fpr.
     """
 
     tpr_dict = {}
@@ -121,23 +114,21 @@ class ReceiverOperatorCurve:
 
     def __init__(self, confusion_matrix_dictionary, results_folder):
         """
-        The initializer function:
-            This function creates an instance attribute:
-                confusion_matrix_dictionary = a dictionary containing minimal
-                                              priority scores as keys and
-                                              confusion matrix metrics as
-                                              values.
-                results_folder = the folder with the Exomiser output files.
+        This function creates an instance attribute:
+            confusion_matrix_dictionary = a dictionary containing minimal
+                                          priority scores as keys and
+                                          confusion matrix metrics as
+                                          values.
+            results_folder = the folder with the Exomiser output files.
         """
         self.confusion_matrix_dictionary = confusion_matrix_dictionary
         self.results_folder = results_folder
 
     def calculate_tpr_fpr(self):
         """
-        The calculate_tpr_fpr function:
-            This function calculates the true positive rate and false positive
-            rate for all thresholds in the input dictionary. These rates are
-            stored in dictionaries.
+        This function calculates the true positive rate and false positive rate
+        for all thresholds in the input dictionary. These rates are stored in
+        dictionaries.
         """
         for threshold, values in self.confusion_matrix_dictionary.items():
             tn, fn, fp, tp = values
@@ -146,10 +137,9 @@ class ReceiverOperatorCurve:
 
     def calculate_optimal_threshold(self):
         """
-        The optimal_threshold function:
-            This function calculates the optmal threshold on which to do
-            classification. This thresholds is retrieved from the set of
-            minimal priority scores that were tested.
+        This function calculates the optimal threshold on which to do
+        classification. This thresholds is retrieved from the set of minimal
+        priority scores that were tested.
         """
         youden_j = np.array(self.tpr_values) - np.array(self.fpr_values)
         self.optimal_threshold = self.thresholds[np.argmax(youden_j)]
@@ -159,10 +149,9 @@ class ReceiverOperatorCurve:
 
     def plot_roc_curve(self):
         """
-        The plot_roc_curve function:
-            This function creates a ROC plot with the TPR and FPR values for
-            all tested minimal priority scores. Additionally, it adds a point
-            with text for the minimal priority score that performs best.
+        This function creates a ROC plot with the TPR and FPR values for all
+        tested minimal priority scores. Additionally, it adds a point with text
+        for the minimal priority score that performs best.
         """
         self.thresholds = sorted(
             [
@@ -214,10 +203,9 @@ class ReceiverOperatorCurve:
 
 def process_data(file):
     """
-    The process_data function:
-        This function creates a Data object using the input tsv file and
-        returns the minimal priority score used to create the input tsv file
-        and the tn, fn, fp and tp metrics.
+    This function creates a Data object using the input TSV file and returns
+    the minimal priority score used to create the input TSV file and the tn,
+    fn, fp and tp metrics.
     """
     dataframe = Data(file)
     return (
@@ -228,9 +216,8 @@ def process_data(file):
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = "This python script is used to create an ROC plot for the\
                    range of minimal priority score test runs with Exomiser. It\
@@ -269,9 +256,8 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order. It also
-        creates a multiprocessing pool to handle multiple cores.
+    This function calls all processing functions in correct order. It also
+    creates a multiprocessing pool to handle multiple cores.
     """
     user_arguments = parse_argvs()
     pool = multiprocessing.Pool(processes=user_arguments.cores)

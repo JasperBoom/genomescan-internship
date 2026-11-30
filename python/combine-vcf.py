@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Append ClinVar variants selected from a tabular classification file to a sample
+VCF.
+
+Prerequisites:
+- Python with Requests.
+"""
+
+# Imports
 import argparse
 import json
 import requests
@@ -14,9 +17,8 @@ import requests
 
 def write_output(input_file, input_list, output_file):
     """
-    The write_output function:
-        This function creates a new file, writes the lines from an input file
-        to the new file and writes the items from a list to the new file.
+    This function creates a new file, writes the lines from an input file to
+    the new file and writes the items from a list to the new file.
     """
     with open(output_file, "a") as output:
         with open(input_file, "r") as file:
@@ -28,11 +30,9 @@ def write_output(input_file, input_list, output_file):
 
 def get_variants(pathogenic_variants, pathogenic_ids):
     """
-    The get_variants function:
-        This function uses a list of variant ids extracted from the tabular
-        vep file processed in the extract_ids function to collect vcf lines
-        from the clinvar vcf that match these ids. These lines are returned
-        in a list.
+    This function uses a list of variant IDs extracted from the tabular VEP
+    file processed in the extract_ids function to collect VCF lines from the
+    ClinVar VCF that match these ids. These lines are returned in a list.
     """
     variant_list = []
     with open(pathogenic_variants, "r") as file:
@@ -48,9 +48,8 @@ def get_variants(pathogenic_variants, pathogenic_ids):
 
 def extract_ids(tab_file):
     """
-    The extract_ids function:
-        This function extracts the variant ids associated with pathogenic
-        variants and returns those in a list.
+    This function extracts the variant IDs associated with pathogenic variants
+    and returns those in a list.
     """
     pathogenic_ids = []
     with open(tab_file, "r") as file:
@@ -65,9 +64,8 @@ def extract_ids(tab_file):
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = "A python script that combines an individuals vcf file with\
                    pathogenic variants extracted from clinvar."
@@ -132,8 +130,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     user_arguments = parse_argvs()
     ids = extract_ids(user_arguments.tabular_file)

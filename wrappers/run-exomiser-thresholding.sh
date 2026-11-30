@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="exomiser-thresholding"
 #SBATCH --mem=20G
@@ -15,11 +10,10 @@
 #SBATCH --partition=all
 
 run_prepare_exomiser_files() {
-    # The run_prepare_exomiser_files function:
-    #     This function calls the prepare-exomiser-files.py python script.
-    #     This script prepares exomiser results to determine the optimal
-    #     threshold at which to separate benign from pathogenic variants.
-    #     This is the version of the script that uses OOP.
+    # This function calls the prepare-exomiser-files.py Python script.
+    # This script prepares Exomiser results to determine the optimal
+    # threshold at which to separate benign from pathogenic variants.
+    # This is the version of the script that uses OOP.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/prepare-exomiser-files.py \
         --yaml "/home/j.boom/develop/genomescan/src/genome.v14.yml" \
@@ -34,11 +28,10 @@ run_prepare_exomiser_files() {
 }
 
 run_collect_exomiser_files() {
-    # The run_collect_exomiser_files function:
-    #     This function calls the collect_exomiser_files.py python script.
-    #     This scripts goes through all vcf files produced by Exomiser and
-    #     extracts the relevant information, collects them and puts them in a
-    #     tsv file.
+    # This function calls the collect_exomiser_files.py Python script.
+    # This scripts goes through all VCF files produced by Exomiser and
+    # extracts the relevant information, collects them and puts them in a
+    # TSV file.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/collect-exomiser-files.py \
         --results "/mnt/flashblade01/scratch/j.boom/results" \
@@ -47,10 +40,9 @@ run_collect_exomiser_files() {
 }
 
 run_analyse_exomiser_files() {
-    # The run_analyse_exomiser_files function:
-    #     This function calls the analyse-exomiser-files.py python script.
-    #     This script creates a ROC plot based on the tables created by the
-    #     collect-exomiser-files.py script output.
+    # This function calls the analyse-exomiser-files.py Python script.
+    # This script creates a ROC plot based on the tables created by the
+    # collect-exomiser-files.py script output.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/analyse-exomiser-files.py \
         --results "/mnt/flashblade01/scratch/j.boom/results" \
@@ -59,10 +51,9 @@ run_analyse_exomiser_files() {
 }
 
 run_validation_set() {
-    # The run_validation_set function:
-    #     This function runs the newest version of Exomiser using the minimal
-    #     priority score determined in the thresholding. This uses the
-    #     validation dataset.
+    # This function runs the newest version of Exomiser using the minimal
+    # priority score determined in the thresholding. This uses the
+    # validation dataset.
 
     #source /home/j.boom/miniconda3/bin/activate base
     #python3 /home/j.boom/develop/genomescan/src/python/prepare-exomiser-files.py \
@@ -116,19 +107,17 @@ run_validation_set() {
 }
 
 main() {
-    # The main function:
-    #     This function runs all processing function in correct order.
+    # This function runs all processing function in correct order.
     #run_prepare_exomiser_files
     #run_collect_exomiser_files
     run_analyse_exomiser_files
     #run_validation_set
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""

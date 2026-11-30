@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="meningioma-variants"
 #SBATCH --mem=10G
@@ -15,15 +10,14 @@
 #SBATCH --partition=all
 
 investigate_clinvar_variants() {
-    # The investigate_clinvar_variants function:
-    #     The comparison and investigation in this function focusses on three
-    #     different downloads.
-    #     The first via the website using the term "meingioma".
-    #     The second via the website using the term "meningiomas".
-    #     And the last using the hpo term "HP:0002858".
-    #     Another distinction is how I collected the gene names from the
-    #     download. I first tried using awk, but I was missing genes that
-    #     way, so I simply copy pasted the gene collumn to a file "manual".
+    # The comparison and investigation in this function focusses on three
+    # different downloads.
+    # The first via the website using the term "meingioma".
+    # The second via the website using the term "meningiomas".
+    # And the last using the hpo term "HP:0002858".
+    # Another distinction is how I collected the gene names from the
+    # download. I first tried using awk, but I was missing genes that
+    # way, so I simply copy pasted the gene collumn to a file "manual".
     clinvar_stats="/mnt/titan/users/j.boom/manual-clinvar/stats.txt"
     clinvar_meningioma_website="/mnt/titan/users/j.boom/manual-clinvar/clinvar_website_search/clinvar_result_meningioma.txt"
     clinvar_meningioma_website_manual_gene_list="/mnt/titan/users/j.boom/manual-clinvar/clinvar_website_search/manual_gene_names_meningioma.txt"
@@ -137,7 +131,7 @@ investigate_clinvar_variants() {
         >> ${clinvar_stats}
     echo "" \
         >> ${clinvar_stats}
-    
+
     # Seems like some gene names are missing, try extracting the names manually.
     # Two hits were manually corrected (a shift in the columns caused the wrong
     # entry to be selected)
@@ -186,10 +180,9 @@ investigate_clinvar_variants() {
 }
 
 compare_gene_lists() {
-    # The compare_gene_lists function:
-    #     This function compares the gene names from the list Alicia created
-    #     with the list I created using the clinvar website. The results
-    #     are written to a file called gene_comparison.txt.
+    # This function compares the gene names from the list Alicia created
+    # with the list I created using the ClinVar website. The results
+    # are written to a file called gene_comparison.txt.
     gene_list_alicia="/mnt/titan/users/j.boom/manual-clinvar/gene_list_alicia.txt"
     gene_list_script="/mnt/titan/users/j.boom/manual-clinvar/gene_list_script_meningioma_variants.txt"
     results="/mnt/titan/users/j.boom/manual-clinvar/gene_comparison.txt"
@@ -242,9 +235,8 @@ compare_gene_lists() {
 }
 
 investigate_xml_file() {
-    # The investigate_xml_file function:
-    #     Checks the entries in the clinvar xml file for mentions of
-    #     meningioma.
+    # Checks the entries in the ClinVar xml file for mentions of
+    # meningioma.
     xml="/mnt/titan/users/j.boom/manual-clinvar/ClinVarFullRelease_00-latest.xml"
     cat "${xml}" \
         | egrep --ignore-case "meningioma" \
@@ -252,18 +244,16 @@ investigate_xml_file() {
 }
 
 main() {
-    # The main function:
-    #     This function calls all processing functions in correct order.
+    # This function calls all processing functions in correct order.
     #investigate_clinvar_variants
     #compare_gene_lists
     investigate_xml_file
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""

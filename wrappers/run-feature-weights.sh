@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="feature-weights"
 #SBATCH --mem=50G
@@ -15,9 +10,8 @@
 #SBATCH --partition=all
 
 run_ranking() {
-    # The run_ranking function:
-    #     This function runs the python script that takes care of ranking the
-    #     variants in pathogenic order.
+    # This function runs the Python script that takes care of ranking the
+    # variants in pathogenic order.
     source /home/j.boom/miniconda3/bin/activate base
     python3 /home/j.boom/develop/genomescan/src/python/calculate-final-rank.py \
         --vep-training "/mnt/flashblade01/scratch/j.boom/data/FR07961000.pathogenic.general.fixed.sorted.annotated.vcf" \
@@ -27,16 +21,14 @@ run_ranking() {
 }
 
 main() {
-    # The main function:
-    #     This function runs all processing function in correct order.
+    # This function runs all processing function in correct order.
     run_ranking
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""

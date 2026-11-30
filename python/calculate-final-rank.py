@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Estimate annotation feature weights with a random forest classifier using VEP,
+Exomiser and Phen2Gene results.
+
+Prerequisites:
+- Python with cyvcf2, pandas and scikit-learn.
+"""
+
+# Imports
 import argparse
 import pandas as pd
 import re
@@ -16,28 +19,26 @@ from sklearn.ensemble import RandomForestClassifier
 
 class TSV:
     """
-    The TSV class:
-        This class takes care of creating a tsv file with all scores used in
-        the filtering pipeline, including class information. And then using
-        that tsv to create a random forest classifier in order to determine
-        feature weights.
+    This class takes care of creating a TSV file with all scores used in the
+    filtering pipeline, including class information. And then using that TSV to
+    create a random forest classifier in order to determine feature weights.
 
-        This function creates a number of class attributes:
-            vep_annotation = a list of strings with the names of each section
-                             of annotation that VEP could add to a variant.
-            exomiser_annotation = a list of strings with the names of each
-                                  annotation field that exomiser adds to a
-                                  variant.
-            dtype_options_vep = a dictionary with dtype definitions for all
-                                columns in the vep tsv.
-            dtype_options_exomiser = a dictionary with dtype definitions for
-                                     all columns in the exomiser tsv.
-            dtype_options_combined = a dictionary with dtype definitions for
-                                     all columns in the combined tsv.
-            dtype_options_combined_clean_normalised = a dictionary with dtype
-                                                      definitions for all
-                                                      columns in the combined
-                                                      tsv.
+    This function creates a number of class attributes:
+        vep_annotation = a list of strings with the names of each section
+                         of annotation that VEP could add to a variant.
+        exomiser_annotation = a list of strings with the names of each
+                              annotation field that Exomiser adds to a
+                              variant.
+        dtype_options_vep = a dictionary with dtype definitions for all
+                            columns in the VEP tsv.
+        dtype_options_exomiser = a dictionary with dtype definitions for
+                                 all columns in the Exomiser tsv.
+        dtype_options_combined = a dictionary with dtype definitions for
+                                 all columns in the combined tsv.
+        dtype_options_combined_clean_normalised = a dictionary with dtype
+                                                  definitions for all
+                                                  columns in the combined
+                                                  tsv.
     """
 
     vep_annotation = [
@@ -148,11 +149,10 @@ class TSV:
 
     def __init__(self, vep_file, exomiser_file, output_name):
         """
-        The initializer function:
-            This function creates an instance attribute:
-                vep = the input vep annotated vcf file.
-                exomiser = the input exomiser annotated vcf file.
-                output = a string to use as the output name of the tsv files.
+        This function creates an instance attribute:
+            VEP = the input VEP annotated VCF file.
+            Exomiser = the input Exomiser annotated VCF file.
+            output = a string to use as the output name of the TSV files.
         """
         self.vep = vep_file
         self.exomiser = exomiser_file
@@ -160,14 +160,14 @@ class TSV:
 
     def create_vep_tsv(self):
         """
-        The create_vep_tsv function:
-            This function takes the vep annotated vcf file and extracts the
-            annotation, writes the relevant information to a tsv file.
+        This function takes the VEP annotated VCF file and extracts the
+        annotation, writes the relevant information to a TSV file.
         """
         vep_object = VCF(self.vep)
         with open(self.output + "-vep.tsv", "w") as file_out:
             file_out.write(
-                "CHROM\tPOS\tREF\tALT\tCLASS\tCADD_PHRED\tCADD_RAW\tCAPICE_SCORE\tFATHMM_MKL_C\tFATHMM_MKL_NC\n"
+                "CHROM\tPOS\tREF\tALT\tCLASS\tCADD_PHRED\tCADD_RAW\t"
+                "CAPICE_SCORE\tFATHMM_MKL_C\tFATHMM_MKL_NC\n"
             )
             for variant in vep_object:
                 chrom = variant.CHROM
@@ -196,10 +196,9 @@ class TSV:
 
     def parse_exomiser_info(self, info_field):
         """
-        The parse_exomiser_info function:
-            This function selects a string in between two brackets. It selects
-            the first element/group and splits on a pipe character. The list is
-            returned.
+        This function selects a string in between two brackets. It selects the
+        first element/group and splits on a pipe character. The list is
+        returned.
         """
         match = re.match(r"\{([^{}]+)\}", info_field)
         if match:
@@ -211,19 +210,18 @@ class TSV:
 
     def create_exomiser_tsv(self, phen2gene):
         """
-        The create_exomiser_tsv function:
-            This function takes the exomiser annotated vcf file and extracts
-            the annotation, writes the relevant information to a tsv file. It
-            also adds the phen2gene rank for the gene associated with the
-            variant. If that gene is not in the phen2gene list, the lowest rank
-            is assigned.
+        This function takes the Exomiser annotated VCF file and extracts the
+        annotation, writes the relevant information to a TSV file. It also adds
+        the phen2gene rank for the gene associated with the variant. If that
+        gene is not in the phen2gene list, the lowest rank is assigned.
         """
         exomiser_object = VCF(self.exomiser)
         phen2gene_df = pd.read_csv(phen2gene, delimiter="\t")
         phen2gene_df.set_index("Gene", inplace=True)
         with open(self.output + "-exomiser.tsv", "w") as file_out:
             file_out.write(
-                "CHROM\tPOS\tREF\tALT\tCLASS\tEXOMISER_GENE_COMBINED_SCORE\tPHEN2GENE_RANK\n"
+                "CHROM\tPOS\tREF\tALT\tCLASS\tEXOMISER_GENE_COMBINED_SCORE\t"
+                "PHEN2GENE_RANK\n"
             )
             for variant in exomiser_object:
                 chrom = variant.CHROM
@@ -250,16 +248,15 @@ class TSV:
                 else:
                     phen2gene_rank = 10843
                 file_out.write(
-                    f"{chrom}\t{pos}\t{ref}\t{alt}\t{class_info}\t{exomiser_score}\t{phen2gene_rank}\n"
+                    f"{chrom}\t{pos}\t{ref}\t{alt}\t{class_info}\t"
+                    f"{exomiser_score}\t{phen2gene_rank}\n"
                 )
 
     def combine_tsv(self):
         """
-        The combine_tsv function:
-            This function combines the vep tsv and exomisert tsv files based
-            on the values in the chromosome, position, reference and
-            alternative columns. The columns are renamed and written to a new
-            tsv file.
+        This function combines the VEP TSV and Exomiser TSV files based on the
+        values in the chromosome, position, reference and alternative columns.
+        The columns are renamed and written to a new TSV file.
         """
         vep_df = pd.read_csv(
             self.output + "-vep.tsv",
@@ -298,11 +295,10 @@ class TSV:
 
     def custom_normalisation(self, x, benign_range, pathogenic_range):
         """
-        The custom_normalisation function:
-            This function takes a value, and two lists. These lists represent
-            a range in which the value could be. Depending on the value, it is
-            scaled to either a score between 0 and 0.5 or 0.5 and 1.0. This
-            score is returned.
+        This function takes a value, and two lists. These lists represent a
+        range in which the value could be. Depending on the value, it is scaled
+        to either a score between 0 and 0.5 or 0.5 and 1.0. This score is
+        returned.
         """
         if x <= benign_range[1]:
             return (
@@ -317,10 +313,9 @@ class TSV:
 
     def normalise_training_data(self):
         """
-        The normalise_training_data function:
-            This function takes the combined score tsv, scales the values
-            through knowledge-based scaling, min-max scaling and max scaling.
-            These scaled scores are written to a file.
+        This function takes the combined score TSV, scales the values through
+        knowledge-based scaling, min-max scaling and max scaling. These scaled
+        scores are written to a file.
         """
         # Load the input table.
         combined_df = pd.read_csv(
@@ -399,9 +394,8 @@ class TSV:
 
     def random_forest_classifier(self):
         """
-        The random_forest_classifier function:
-            This function uses the scaled scores to create a random forest
-            classifier and extract feature importance.
+        This function uses the scaled scores to create a random forest
+        classifier and extract feature importance.
         """
         # Load the input table.
         df = pd.read_csv(
@@ -437,9 +431,8 @@ class TSV:
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = "This script uses an exomiser and vep annotated vcf file to\
                    build a random forest classifier in order to determine\
@@ -496,8 +489,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     user_arguments = parse_argvs()
     create_tsv = TSV(

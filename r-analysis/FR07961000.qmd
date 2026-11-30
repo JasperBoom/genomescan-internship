@@ -12,7 +12,7 @@ execute:
     echo: true
 ---
 
-# Load packages
+# Load Packages
 ```{r}
 #| warning: false
 
@@ -33,7 +33,7 @@ library("fANCOVA")
 library("caret")
 ```
 
-# Run document setup
+# Run Document Setup
 ```{r}
 #| warning: false
 
@@ -54,8 +54,8 @@ knitr::opts_chunk$set(
 theme_set(theme_bw())
 ```
 
-# UK Personal Genome project
-## Load dataset for individual FR07961000
+# UK Personal Genome Project
+## Load Dataset For Individual FR07961000
 ```{r}
 #| warning: false
 
@@ -68,7 +68,7 @@ FR07961000 <- read_tsv(
 )
 ```
 
-## Inspect & select data for individual FR07961000
+## Inspect And Select Data For Individual FR07961000
 ```{r}
 #| warning: false
 
@@ -365,7 +365,7 @@ FR07961000.cp.roc.data <- rbind(
 )
 ```
 
-## Also extract the optimal thresholds for classification
+## Also Extract The Optimal Thresholds For Classification
 ```{r}
 #| warning: false
 #| echo: false
@@ -521,22 +521,22 @@ names(FR07961000.lineplot.facet.titles) <- c(
 )
 ```
 
-# Display all plots
-## Display pca scatterplot
+# Display All Plots
+## Display PCA Scatterplot
 ```{r}
 #| warning: false
 
 FR07961000.pca.scatterplot
 ```
 
-## Display pca barplot
+## Display PCA Barplot
 ```{r}
 #| warning: false
 
 FR07961000.pca.barplot
 ```
 
-## Display windowed ROC plots
+## Display Windowed ROC Plots
 ```{r}
 #| warning: false
 
@@ -546,10 +546,14 @@ FR07961000.lineplot +
                    annotation=FR07961000.lineplot.facet.titles))
 ```
 
-# Output session information
+# Output Session Information
 ```{r}
 #| warning: false
 
 # Print the session info including packages and version used.
 sessionInfo()
 ```
+
+--------------------
+
+Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.

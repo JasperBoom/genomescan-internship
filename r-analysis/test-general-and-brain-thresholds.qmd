@@ -12,7 +12,7 @@ execute:
     echo: true
 ---
 
-# Load packages
+# Load Packages
 ```{r}
 #| warning: false
 
@@ -33,7 +33,7 @@ library("fANCOVA")
 library("caret")
 ```
 
-# Run document setup
+# Run Document Setup
 ```{r}
 #| warning: false
 
@@ -54,8 +54,8 @@ knitr::opts_chunk$set(
 theme_set(theme_bw())
 ```
 
-# UK Personal Genome project
-## Load validation datasets
+# UK Personal Genome Project
+## Load Validation Datasets
 ```{r}
 #| warning: false
 
@@ -72,7 +72,7 @@ FR07961005 <- read_tsv(
 )
 ```
 
-## Clarify thresholds general vs brain
+## Clarify Thresholds General Vs Brain
 ```{r}
 #| warning: false
 
@@ -96,7 +96,7 @@ THRESHOLDS.BRAIN <- data.frame(
 )
 ```
 
-## Inspect & select data for individual FR07961001
+## Inspect And Select Data For Individual FR07961001
 ```{r}
 #| warning: false
 
@@ -132,7 +132,7 @@ FR07961001.nomissing <- FR07961001.select |>
     tibble::column_to_rownames(var="Variation_id")
 ```
 
-## Inspect & select data for individual FR07961005
+## Inspect And Select Data For Individual FR07961005
 ```{r}
 #| warning: false
 
@@ -169,7 +169,7 @@ FR07961005.nomissing <- FR07961005.select |>
 ```
 
 # FR07961001
-## Try out thresholds on individual FR07961001 [GENERAL]
+## Try Out Thresholds On Individual FR07961001 [GENERAL]
 ```{r}
 #| warning: false
 #| echo: false
@@ -216,7 +216,7 @@ FR07961001.validation.confusion.matrix <- confusionMatrix(
 FR07961001.validation.confusion.matrix
 ```
 
-## Try out thresholds on individual FR07961001 [BRAIN]
+## Try Out Thresholds On Individual FR07961001 [BRAIN]
 ```{r}
 #| warning: false
 #| echo: false
@@ -264,7 +264,7 @@ FR07961001.validation.confusion.matrix
 ```
 
 # FR07961005
-## Try out thresholds on individual FR07961005 [GENERAL]
+## Try Out Thresholds On Individual FR07961005 [GENERAL]
 ```{r}
 #| warning: false
 #| echo: false
@@ -311,7 +311,7 @@ FR07961005.validation.confusion.matrix <- confusionMatrix(
 FR07961005.validation.confusion.matrix
 ```
 
-## Try out thresholds on individual FR07961005 [BRAIN]
+## Try Out Thresholds On Individual FR07961005 [BRAIN]
 ```{r}
 #| warning: false
 #| echo: false
@@ -358,7 +358,7 @@ FR07961005.validation.confusion.matrix <- confusionMatrix(
 FR07961005.validation.confusion.matrix
 ```
 
-# Write pathogenic variants to tabular file
+# Write Pathogenic Variants To Tabular File
 ```{r}
 write.table(FR07961001.validation.pathogenic,
             file="/mnt/titan/users/j.boom/r-analysis/2024-02-29-first-filter/FR07961001.general.cancer.subset.3.plus.4.filtered.tsv",
@@ -368,10 +368,14 @@ write.table(FR07961005.validation.pathogenic,
             sep="\t")
 ```
 
-# Output session information
+# Output Session Information
 ```{r}
 #| warning: false
 
 # Print the session info including packages and version used.
 sessionInfo()
 ```
+
+--------------------
+
+Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.

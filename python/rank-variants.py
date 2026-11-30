@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Combine normalised annotation scores into a weighted variant ranking.
+
+Prerequisites:
+- Python with cyvcf2 and pandas.
+"""
+
+# Imports
 import argparse
 import re
 import pandas as pd
@@ -15,15 +17,14 @@ from cyvcf2 import VCF
 
 class RANK:
     """
-    The RANK class:
-        This class takes care of
+    Combine VEP, Exomiser and Phen2Gene scores into a weighted variant ranking.
 
-        This function creates a number of class attributes:
-            vep_annotation = a list of strings with the names of each section
-                             of annotation that VEP could add to a variant.
-            exomiser_annotation = a list of strings with the names of each
-                                  annotation field that exomiser adds to a
-                                  variant.
+    This function creates a number of class attributes:
+        vep_annotation = a list of strings with the names of each section
+                         of annotation that VEP could add to a variant.
+        exomiser_annotation = a list of strings with the names of each
+                              annotation field that Exomiser adds to a
+                              variant.
     """
 
     vep_annotation = [
@@ -79,12 +80,11 @@ class RANK:
 
     def __init__(self, vcf_file, output_name, phen2gene_file):
         """
-        The initializer function:
-            This function creates a number of instance attributes:
-                vcf = the input vcf file that needs to be ranked.
-                output = a string to use as the output name of the ranked
-                         variants.
-                phen2gene_file = the phen2gene ranked gene file.
+        This function creates a number of instance attributes:
+            vcf = the input VCF file that needs to be ranked.
+            output = a string to use as the output name of the ranked
+                     variants.
+            phen2gene_file = the phen2gene ranked gene file.
         """
         self.vcf = vcf_file
         self.output = output_name
@@ -93,26 +93,23 @@ class RANK:
     @property
     def vcf(self):
         """
-        The vcf property function:
-            This function converts vcf to a property which results
-            in a cyvcf2 object that is returned.
+        This function converts VCF to a property which results in a cyvcf2
+        object that is returned.
         """
         return self._vcf
 
     @vcf.setter
     def vcf(self, value):
         """
-        The vcf setter function:
-            This function reads in a vcf file using the cyvcf2 module.
+        This function reads in a VCF file using the cyvcf2 module.
         """
         self._vcf = VCF(value)
 
     def parse_exomiser_info(self, info_field):
         """
-        The parse_exomiser_info function:
-            This function selects a string in between two brackets. It selects
-            the first element/group and splits on a pipe character. The list is
-            returned.
+        This function selects a string in between two brackets. It selects the
+        first element/group and splits on a pipe character. The list is
+        returned.
         """
         match = re.match(r"\{([^{}]+)\}", info_field)
         if match:
@@ -124,11 +121,10 @@ class RANK:
 
     def custom_normalisation(self, x, benign_range, pathogenic_range):
         """
-        The custom_normalisation function:
-            This function takes a value, and two lists. These lists represent
-            a range in which the value could be. Depending on the value, it is
-            scaled to either a score between 0 and 0.5 or 0.5 and 1.0. This
-            score is returned.
+        This function takes a value, and two lists. These lists represent a
+        range in which the value could be. Depending on the value, it is scaled
+        to either a score between 0 and 0.5 or 0.5 and 1.0. This score is
+        returned.
         """
         if x <= benign_range[1]:
             return (
@@ -143,10 +139,9 @@ class RANK:
 
     def normalise_scores(self, scores):
         """
-        The normalise_scores function:
-            This function takes a dictionary with the relevant annotation
-            scores and normalises these to a range between 0 and 1. The
-            normalised values are returned in a new dictionary.
+        This function takes a dictionary with the relevant annotation scores
+        and normalises these to a range between 0 and 1. The normalised values
+        are returned in a new dictionary.
         """
         normalised_scores = {}
         for key, value in scores.items():
@@ -186,8 +181,7 @@ class RANK:
 
     def rank_variants(self, normalised_scores):
         """
-        The rank_variant function:
-
+        Return the weighted sum of the normalised annotation scores.
         """
         variant_rank = 0
         weights = {
@@ -205,8 +199,8 @@ class RANK:
 
     def extract_info(self):
         """
-        The extract_info function:
-            This function
+        Read VEP and Exomiser annotations, look up each gene's Phen2Gene rank,
+        normalise the scores and write the weighted ranking to a TSV file.
         """
         phen2gene_df = pd.read_csv(self.phen2gene, delimiter="\t")
         phen2gene_df.set_index("Gene", inplace=True)
@@ -284,21 +278,20 @@ class RANK:
                 variant_rank = self.rank_variants(normalised_scores)
                 file_out.write(
                     f"{chrom}\t{pos}\t{ref}\t{alt}\t"
-                    f"{normalised_scores["CADD_PHRED"]}\t"
-                    f"{normalised_scores["CADD_RAW"]}\t"
-                    f"{normalised_scores["CAPICE_SCORE"]}\t"
-                    f"{normalised_scores["FATHMM_MKL_C"]}\t"
-                    f"{normalised_scores["FATHMM_MKL_NC"]}\t"
-                    f"{normalised_scores["EXOMISER_GENE_COMBINED_SCORE"]}\t"
-                    f"{normalised_scores["PHEN2GENE_RANK"]}\t"
+                    f"{normalised_scores['CADD_PHRED']}\t"
+                    f"{normalised_scores['CADD_RAW']}\t"
+                    f"{normalised_scores['CAPICE_SCORE']}\t"
+                    f"{normalised_scores['FATHMM_MKL_C']}\t"
+                    f"{normalised_scores['FATHMM_MKL_NC']}\t"
+                    f"{normalised_scores['EXOMISER_GENE_COMBINED_SCORE']}\t"
+                    f"{normalised_scores['PHEN2GENE_RANK']}\t"
                     f"{variant_rank}\n"
                 )
 
     def sort_tsv(self):
         """
-        The sort_tsv function:
-            This function reads in the tsv file and sorts on the variant score
-            column, overwriting the input tsv.
+        This function reads in the TSV file and sorts on the variant score
+        column, overwriting the input tsv.
         """
         df = pd.read_csv(self.output + ".tsv", sep="\t")
         df_sorted = df.sort_values(by="VARIANT_SCORE", ascending=False)
@@ -307,11 +300,10 @@ class RANK:
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
-    description = "This script normalizes the input scores and ranks the\
+    description = "This script normalises the input scores and ranks the\
                    variants."
     epilog = "This python script has two dependencies: cyvcf2 and pandas."
     parser = argparse.ArgumentParser(
@@ -355,8 +347,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     user_arguments = parse_argvs()
     ranking = RANK(

@@ -1,3 +1,5 @@
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+
 Bootstrap: docker
 From: python:3.8-slim
 

@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="vep"
 #SBATCH --mem=15G
@@ -14,12 +9,11 @@
 #SBATCH --error="/mnt/titan/users/j.boom/errors/R-%x-%j.error"
 #SBATCH --partition=all
 
-create_benchmark_set(){
-    # The create_benchmark_set function:
-    #     This function contains commands used to create a sample set for
-    #     benchmarking.
-    #     Giab vcf files can be found here:
-    #     https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/NISTv4.2.1/GRCh37/
+create_benchmark_set() {
+    # This function contains commands used to create a sample set for
+    # benchmarking.
+    # Giab VCF files can be found here:
+    # https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/NISTv4.2.1/GRCh37/
     wget https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/NISTv4.2.1/GRCh37/HG001_GRCh37_1_22_v4.2.1_benchmark.vcf.gz
     singularity \
         exec \
@@ -41,9 +35,8 @@ create_benchmark_set(){
                     --max_af
 }
 
-index_fathmm_mkl(){
-    # The index_fathm_mkl function:
-    #     This function creates an index of the fathmm mkl database using tabix.
+index_fathmm_mkl() {
+    # This function creates an index of the fathmm mkl database using tabix.
     singularity \
         exec \
             --containall \
@@ -55,10 +48,9 @@ index_fathmm_mkl(){
                 "/mnt/titan/users/j.boom/data/vep/plugins_data/fathmm-MKL_Current.tab.gz"
 }
 
-index_alphamissense(){
-    # The index_alphamissense function:
-    #     This function creates an index of the alphamissenese database using
-    #     tabix.
+index_alphamissense() {
+    # This function creates an index of the alphamissenese database using
+    # tabix.
     singularity \
         exec \
             --containall \
@@ -73,11 +65,10 @@ index_alphamissense(){
                 "/mnt/titan/users/j.boom/data/vep/plugins_data/AlphaMissense_hg19.tsv.gz"
 }
 
-setup_bayesdel_plugin(){
-    # The setup_bayesdel_plugin function:
-    #     This function runs the bash commands required to setup the database
-    #     for the bayesdel plugin. These commands are described in the vep
-    #     plugin file for bayesdel.
+setup_bayesdel_plugin() {
+    # This function runs the bash commands required to setup the database
+    # for the bayesdel plugin. These commands are described in the VEP
+    # plugin file for bayesdel.
     source /home/j.boom/miniconda3/bin/activate base
     tar \
         -zxvf "/mnt/titan/users/j.boom/data/vep/plugins_data/BayesDel_170824_addAF.tgz" \
@@ -113,11 +104,10 @@ setup_bayesdel_plugin(){
         /mnt/titan/users/j.boom/data/vep/plugins_data/BayesDel_170824_addAF/BayesDel_170824_addAF_all_scores.txt.gz
 }
 
-setup_revel_plugin(){
-    # The setup_revel_plugin function:
-    #     This function runs the bash commands required to setup the database
-    #     for the revel plugin. These commands are described in the vep
-    #     plugin file for revel.
+setup_revel_plugin() {
+    # This function runs the bash commands required to setup the database
+    # for the revel plugin. These commands are described in the VEP
+    # plugin file for revel.
     source /home/j.boom/miniconda3/bin/activate base
     unzip \
         /mnt/titan/users/j.boom/data/vep/plugins_data/revel-v1.3_all_chromosomes.zip
@@ -138,45 +128,44 @@ setup_revel_plugin(){
         /mnt/titan/users/j.boom/data/vep/plugins_data/new_tabbed_revel.tsv.gz
 }
 
-install_plugins(){
-    # The install_plugins function:
-    #     This function will install vep plugins in the specified directory.
-    #     It also includes the link to the individual files for downloading
-    #     manually. There are some steps like indexing after download that are
-    #     described in the readme's for each annotation source.
-    #     AlphaMissense:
-    #         https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg19.tsv.gz
-    #         tabix -s 1 -b 2 -e 2 -f -S 1 AlphaMissense_hg19.tsv.gz
-    #     Data for CADD:
-    #         https://kircherlab.bihealth.org/download/CADD/v1.6/GRCh37/whole_genome_SNVs.tsv.gz
-    #         https://kircherlab.bihealth.org/download/CADD/v1.6/GRCh37/whole_genome_SNVs.tsv.gz.tbi
-    #         https://kircherlab.bihealth.org/download/CADD/v1.6/GRCh37/InDels.tsv.gz
-    #         https://kircherlab.bihealth.org/download/CADD/v1.6/GRCh37/InDels.tsv.gz.tbi
-    #     Data for CAPICE:
-    #         https://zenodo.org/records/3928295/files/capice_v1.0_build37_snvs.tsv.gz
-    #         https://zenodo.org/records/3928295/files/capice_v1.0_build37_snvs.tsv.gz.tbi
-    #         https://zenodo.org/records/3928295/files/capice_v1.0_build37_indels.tsv.gz
-    #         https://zenodo.org/records/3928295/files/capice_v1.0_build37_indels.tsv.gz.tbi
-    #     Data for FATHMM-MKL:
-    #         http://fathmm.biocompute.org.uk/database/fathmm-MKL_Current.tab.gz
-    #     Data for BayesDel:
-    #         Requires a google account to access.
-    #         https://drive.google.com/drive/folders/1K4LI6ZSsUGBhHoChUtegC8bgCt7hbQlA
-    #         tar -zxvf BayesDel_170824_addAF.tgz
-    #         rm *.gz.tbi
-    #         gunzip *.gz
-    #         for f in BayesDel_170824_addAF_chr*; do grep -v "^#" $f >> BayesDel_170824_addAF.txt; done
-    #         cat BayesDel_170824_addAF.txt | sort -k1,1 -k2,2n > BayesDel_170824_addAF_sorted.txt
-    #         grep "^#" BayesDel_170824_addAF_chr1 > BayesDel_170824_addAF_all_scores.txt
-    #         cat BayesDel_170824_addAF_sorted.txt >> BayesDel_170824_addAF_all_scores.txt
-    #         bgzip BayesDel_170824_addAF_all_scores.txt
-    #         tabix -s 1 -b 2 -e 2 BayesDel_170824_addAF_all_scores.txt.gz
-    #     Data REVEL:
-    #         https://sites.google.com/site/revelgenomics/downloads
-    #         unzip revel-v1.3_all_chromosomes.zip
-    #         cat revel_with_transcript_ids | tr "," "\t" > tabbed_revel.tsv
-    #         sed '1s/.*/#&/' tabbed_revel.tsv > new_tabbed_revel.tsv
-    #         bgzip new_tabbed_revel.tsv
+install_plugins() {
+    # This function will install VEP plugins in the specified directory.
+    # It also includes the link to the individual files for downloading
+    # manually. There are some steps like indexing after download that are
+    # described in the readme's for each annotation source.
+    # AlphaMissense:
+    #     https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg19.tsv.gz
+    #     tabix -s 1 -b 2 -e 2 -f -S 1 AlphaMissense_hg19.tsv.gz
+    # Data for CADD:
+    #     https://kircherlab.bihealth.org/download/CADD/v1.6/GRCh37/whole_genome_SNVs.tsv.gz
+    #     https://kircherlab.bihealth.org/download/CADD/v1.6/GRCh37/whole_genome_SNVs.tsv.gz.tbi
+    #     https://kircherlab.bihealth.org/download/CADD/v1.6/GRCh37/InDels.tsv.gz
+    #     https://kircherlab.bihealth.org/download/CADD/v1.6/GRCh37/InDels.tsv.gz.tbi
+    # Data for CAPICE:
+    #     https://zenodo.org/records/3928295/files/capice_v1.0_build37_snvs.tsv.gz
+    #     https://zenodo.org/records/3928295/files/capice_v1.0_build37_snvs.tsv.gz.tbi
+    #     https://zenodo.org/records/3928295/files/capice_v1.0_build37_indels.tsv.gz
+    #     https://zenodo.org/records/3928295/files/capice_v1.0_build37_indels.tsv.gz.tbi
+    # Data for FATHMM-MKL:
+    #     http://fathmm.biocompute.org.uk/database/fathmm-MKL_Current.tab.gz
+    # Data for BayesDel:
+    #     Requires a google account to access.
+    #     https://drive.google.com/drive/folders/1K4LI6ZSsUGBhHoChUtegC8bgCt7hbQlA
+    #     tar -zxvf BayesDel_170824_addAF.tgz
+    #     rm *.gz.tbi
+    #     gunzip *.gz
+    #     for f in BayesDel_170824_addAF_chr*; do grep -v "^#" $f >> BayesDel_170824_addAF.txt; done
+    #     cat BayesDel_170824_addAF.txt | sort -k1,1 -k2,2n > BayesDel_170824_addAF_sorted.txt
+    #     grep "^#" BayesDel_170824_addAF_chr1 > BayesDel_170824_addAF_all_scores.txt
+    #     cat BayesDel_170824_addAF_sorted.txt >> BayesDel_170824_addAF_all_scores.txt
+    #     bgzip BayesDel_170824_addAF_all_scores.txt
+    #     tabix -s 1 -b 2 -e 2 BayesDel_170824_addAF_all_scores.txt.gz
+    # Data REVEL:
+    #     https://sites.google.com/site/revelgenomics/downloads
+    #     unzip revel-v1.3_all_chromosomes.zip
+    #     cat revel_with_transcript_ids | tr "," "\t" > tabbed_revel.tsv
+    #     sed '1s/.*/#&/' tabbed_revel.tsv > new_tabbed_revel.tsv
+    #     bgzip new_tabbed_revel.tsv
     singularity \
         exec \
             --containall \
@@ -191,10 +180,9 @@ install_plugins(){
                     --PLUGINSDIR "/mnt/titan/users/j.boom/data/vep/plugins/"
 }
 
-install_cache(){
-    # The install_cache function:
-    #     This function installs the vep cache in the vep sif file using the
-    #     perl install script. Sadly this didn´t seem to work.
+install_cache() {
+    # This function installs the VEP cache in the VEP sif file using the
+    # perl install script. Sadly this didn´t seem to work.
     singularity pull --name vep.sif docker://ensemblorg/ensembl-vep:latest
     singularity \
         exec \
@@ -211,10 +199,9 @@ install_cache(){
 }
 
 run_vep_loop() {
-    # The run_vep_loop function:
-    #     This function runs the vep annotation tool on all vcf files in the
-    #     specified folder.
-    #     https://www.ensembl.org/info/docs/tools/vep/script/vep_options.html
+    # This function runs the VEP annotation tool on all VCF files in the
+    # specified folder.
+    # https://www.ensembl.org/info/docs/tools/vep/script/vep_options.html
     for file in /mnt/titan/users/j.boom/data/vcf/*.vcf;
     do
         singularity \
@@ -244,9 +231,8 @@ run_vep_loop() {
     done
 }
 
-run_vep(){
-    # The run_vep function:
-    #     This function runs the vep command on the specified input file.
+run_vep() {
+    # This function runs the VEP command on the specified input file.
     singularity \
         exec \
             --containall \
@@ -274,8 +260,7 @@ run_vep(){
 }
 
 main() {
-    # The main function:
-    #     This function runs all processing function in correct order.
+    # This function runs all processing function in correct order.
     #install_cache
     #run_vep_loop
     #index_alphamissense
@@ -287,11 +272,10 @@ main() {
     #setup_revel_plugin
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""

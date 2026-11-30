@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
-# Imports:
+"""
+Evaluate pathogenic variant ranking through repeated random sampling and plot
+the convergence of the simulation.
+
+Prerequisites:
+- Python with Matplotlib, NumPy and pandas.
+"""
+
+# Imports
 import argparse
 import numpy as np
 import pandas as pd
@@ -14,41 +17,39 @@ import matplotlib.pyplot as plt
 
 
 class MonteCarlo:
+    """
+    Evaluate how often a pathogenic variant appears near the top of a ranking
+    when sampled alongside benign variants.
+    """
+
     def __init__(self, tsv_file):
         """
-        The initializer function:
-            This function creates an instance attribute:
-                tsv = the input tsv file with ranking information of the
-                      final set of variants.
+        This function creates an instance attribute:
+            tsv = the input TSV file with ranking information of the
+                  final set of variants.
         """
         self.tsv = tsv_file
 
     @property
     def tsv(self):
         """
-        The tsv property function:
-            This function converts tsv to a property which results
-            in a pandas object that is returned.
+        Return the dataframe containing the ranked variants.
         """
         return self._tsv
 
     @tsv.setter
     def tsv(self, value):
         """
-        The tsv setter function:
-            This function reads in a tsv file using the pandas module.
+        This function reads in a TSV file using the pandas module.
         """
         self._tsv = pd.read_csv(value, sep="\t")
 
     def run_simulation(self, initial_iterations=1000, target_precision=0.01):
         """
-        The run_simulation function:
-            This function runs a Monte-Carlo simulation on the input tsv file.
-            This simulation takes 99 benign variants and 1 pathogenic variants
-            and checks what percentage of times the pathogenic variants is in
-            the top 10 and top 1 of the variant list. This simulation is
-            repeated in increments of 1000 to determine convergence of
-            performance. A plot is created to visualise the convergence.
+        Sample 99 benign variants and one pathogenic variant per iteration.
+        Track whether the pathogenic variant appears in the top 15, top 10
+        or first position. Repeat batches until the target precision is
+        reached and plot convergence of the top-10 percentage.
         """
         benign_rows = self.tsv[self.tsv["CLASS"] == "Benign"]
         pathogenic_rows = self.tsv[self.tsv["CLASS"] == "Pathogenic"]
@@ -91,7 +92,11 @@ class MonteCarlo:
                     len(top_10_percentages)
                 )
                 print(
-                    f"Iteration {total_iterations}: Top 15% = {top_15_percentage:.2f}%, Top 10% = {top_10_percentage:.2f}%, Top 1% = {number_1_percentage:.2f}%, Precision = {current_precision:.6f}"
+                    f"Iteration {total_iterations}: "
+                    f"Top 15% = {top_15_percentage:.2f}%, "
+                    f"Top 10% = {top_10_percentage:.2f}%, "
+                    f"Top 1% = {number_1_percentage:.2f}%, "
+                    f"Precision = {current_precision:.6f}"
                 )
 
         print(f"Converged with {total_iterations} iterations.")
@@ -122,9 +127,8 @@ class MonteCarlo:
 
 def parse_argvs():
     """
-    The parse_argvs function:
-        This function handles all positional arguments that the script accepts,
-        including version and help pages.
+    This function handles all positional arguments that the script accepts,
+    including version and help pages.
     """
     description = "This script runs a Monte-Carlo simulation on the\
                    meningioma test dataset in order to calculate the\
@@ -153,8 +157,7 @@ def parse_argvs():
 
 def main():
     """
-    The main function:
-        This function calls all processing functions in correct order.
+    This function calls all processing functions in correct order.
     """
     user_arguments = parse_argvs()
     monte_carlo = MonteCarlo(user_arguments.tsv_file)

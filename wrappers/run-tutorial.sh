@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="snakemake-tutorial"
 #SBATCH --mem=10G
@@ -15,9 +10,8 @@
 #SBATCH --partition=all
 
 run_tutorial() {
-    # The run_tutorial function:
-    #     This function contains all test code for running the snakemake
-    #     tutorial code locally.
+    # This function contains all test code for running the Snakemake
+    # tutorial code locally.
     source /mnt/titan/users/j.boom/mambaforge/bin/activate snakemake-tutorial
 
     # The output file you use at the end of the snakemake command is the
@@ -54,16 +48,14 @@ run_tutorial() {
 }
 
 main() {
-    # The main function:
-    #     This function calls all processing functions in correct order.
+    # This function calls all processing functions in correct order.
     run_tutorial
 }
 
-# The getopts function.
+# Arguments
 # https://kodekloud.com/blog/bash-getopts/
 OPT_STRING="vh"
-while getopts ${OPT_STRING} option;
-do
+while getopts ${OPT_STRING} option; do
     case ${option} in
         v)
             echo ""
