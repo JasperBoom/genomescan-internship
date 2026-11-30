@@ -2,6 +2,7 @@
 ## [Unreleased]
 ### Development build
 #### Added
+- Add an original DNA-analysis illustration in the shared cartoon style.
 - Add documentation indexes and file overviews for the Python utilities,
   wrappers, Quarto analyses, container recipes and Exomiser configuration.
 - Add the shared Makefile helpers and a development environment file.
@@ -26,6 +27,11 @@
 - Add a Makefile with helpful commands.
 
 #### Changed
+- Remove the standalone repository version setting and its Make target.
+  Keep dependency, container and individual script versions unchanged.
+- Tighten Markdown table columns and align their raw source, using the
+  header and content widths rather than oversized separator rows.
+- Replace the company logo with the original repository illustration.
 - Align documentation headings, tables, licence notices and British English
   with the shared repository style.
 - Use the shared proprietary licence, including third-party exclusions and
@@ -34,8 +40,7 @@
   preserving its existing configuration values and formatter versions.
 - Standardise Python docstrings, shell comments and configuration formatting
   without changing analysis settings, commands or output formats.
-- Align Snakefmt with the shared 79-character line length and retain the
-  repository's version target.
+- Align Snakefmt with the shared 79-character line length.
 - Adjust nested f-string quotes so the ranking script can be parsed by the
   existing formatter without changing the resulting strings.
 - Add licence footers and consistent headings to the Quarto notebooks while
@@ -72,8 +77,8 @@
 #### Notes
 - HPC paths and external data requirements still reflect the internship
   environment. The unification does not execute or certify the pipelines.
-- Preserve the GenomeScan logo, generated rule graph and existing
-  third-party and co-author credits.
+- Preserve the generated rule graph and existing third-party and co-author
+  credits.
 
 --------------------
 

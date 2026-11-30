@@ -41,15 +41,14 @@ are retained for continuity with the original analyses.
 Run these commands from the repository root:
 ```bash
 make help
-make version
 make black
 make snakefmt
 ```
 
 The root [Makefile](../Makefile) includes the shared
 [Makefile.common](../Makefile.common). The tracked [.env](../.env) symlink
-points to [.env-dev](../.env-dev), which contains the repository version and
-formatter image settings.
+points to [.env-dev](../.env-dev), which contains the formatter image
+settings.
 
 The formatter targets require Apptainer and access to the configured
 container images. Black formats Python with a 79-character line length and

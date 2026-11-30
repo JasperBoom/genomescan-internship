@@ -17,7 +17,7 @@ data analysis, reporting, and interpretation support.
 
 ## Analysis Overview
 Notebook                                                                       | Purpose
------------------------------------------------------------------------------- | ----------------------------------------------------------------
+------------------------------------------------------------------------------ | --------------------------------------------------------------
 [FR07961000.qmd](FR07961000.qmd)                                               | Explore annotations and thresholds for sample FR07961000.
 [FR07961004.qmd](FR07961004.qmd)                                               | Explore annotations and thresholds for sample FR07961004.
 [clinvar-giab-brain.qmd](clinvar-giab-brain.qmd)                               | Evaluate a ClinVar/GIAB test set with brain tumour variants.

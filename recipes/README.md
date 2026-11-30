@@ -4,10 +4,10 @@ This folder contains the recipes written for containers of specific tools.
 because the image available online lacked some required packages.
 
 ## Recipe Overview
-Recipe                                                 | Base image         | Purpose
------------------------------------------------------- | ------------------ | --------------------------------------------
-[phen2gene-1.2.3.def](phen2gene-1.2.3.def)             | `python:3.8-slim`  | Build a Phen2Gene 1.2.3 environment.
-[xengsort-2.0.5-pigz.def](xengsort-2.0.5-pigz.def)     | `python:3.11-slim` | Install xengsort 2.0.5 with pigz.
+Recipe                                             | Base image         | Purpose
+-------------------------------------------------- | ------------------ | ------------------------------------
+[phen2gene-1.2.3.def](phen2gene-1.2.3.def)         | `python:3.8-slim`  | Build a Phen2Gene 1.2.3 environment.
+[xengsort-2.0.5-pigz.def](xengsort-2.0.5-pigz.def) | `python:3.11-slim` | Install xengsort 2.0.5 with pigz.
 
 The xengsort recipe credits Suzanne van der Steen and Jasper Boom. Those
 credits are retained. Container base images, downloaded packages and other
