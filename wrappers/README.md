@@ -1,4 +1,4 @@
-# GenomeScan Internship wrappers
+# Internship GenomeScan wrappers
 This directory contains shell wrapper scripts developed during the GenomeScan
 internship to simplify execution of recurring analysis tasks, pipeline steps,
 tool runs, and environment-specific commands.

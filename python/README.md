@@ -1,4 +1,4 @@
-# GenomeScan Internship python
+# Internship GenomeScan python
 This directory contains Python scripts developed during the GenomeScan
 internship to support variant-processing workflows, Exomiser file preparation,
 ranking, filtering, benchmarking, and dataset analysis tasks.

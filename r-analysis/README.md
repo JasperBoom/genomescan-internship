@@ -1,4 +1,4 @@
-# GenomeScan Internship r-analysis
+# Internship GenomeScan r-analysis
 This directory contains R/Quarto analysis files developed during the
 GenomeScan internship for exploratory analysis, threshold testing, annotation
 checks, and reporting around variant interpretation workflows.

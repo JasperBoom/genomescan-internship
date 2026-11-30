@@ -1,4 +1,4 @@
-# GenomeScan Internship TODO
+# Internship GenomeScan TODO
 ## Current
 - Review the original HPC paths, Conda environments, Slurm settings and
   external datasets before running the workflows on another system. See

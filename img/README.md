@@ -1,9 +1,9 @@
-# GenomeScan Internship img
+# Internship GenomeScan img
 This folder contains image assets used by this repository, primarily for
 documentation and project branding.
 
 The root README uses
-[genomescan-internship.png](genomescan-internship.png), an original cartoon
+[internship-genomescan.png](internship-genomescan.png), an original cartoon
 illustration of a DNA helix linked to a variant-ranking display. Its round
 badge, bold outlines and bright colours match the other repository images.
 

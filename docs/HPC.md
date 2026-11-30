@@ -1,4 +1,4 @@
-# GenomeScan Internship docs HPC
+# Internship GenomeScan docs HPC
 This file describes the original folders on the Titan users mount.
 The descriptions concern what files are in the folders or what operations were
 performed to generate the files.

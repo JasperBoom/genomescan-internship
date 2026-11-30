@@ -1,4 +1,4 @@
-# GenomeScan Internship CHANGELOG
+# Internship GenomeScan CHANGELOG
 ## [Unreleased]
 ### Development build
 #### Added

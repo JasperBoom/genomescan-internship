@@ -1,9 +1,9 @@
-# GenomeScan Internship docs
-This folder contains project documentation for the GenomeScan repository,
-with a focus on operational context, data locations, and analysis workflows
-used in HPC environments. It serves as the reference layer around the codebase:
-explaining where data lives, how outputs are organised, and which supporting
-resources are required to run, reproduce, and troubleshoot analyses.
+# Internship GenomeScan docs
+This folder contains project documentation for the Internship GenomeScan
+repository, with a focus on operational context, data locations, and analysis
+workflows used in HPC environments. It serves as the reference layer around the
+codebase: explaining where data lives, how outputs are organised, and which
+supporting resources are required to run, reproduce, and troubleshoot analyses.
 
 ## Documentation Overview
 - [HPC](HPC.md)

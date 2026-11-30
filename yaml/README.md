@@ -1,4 +1,4 @@
-# GenomeScan Internship yaml
+# Internship GenomeScan yaml
 This folder contains Exomiser analysis configuration files used during the
 internship.
 

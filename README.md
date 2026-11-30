@@ -1,5 +1,5 @@
-# GenomeScan Internship
-<img src="./img/genomescan-internship.png"
+# Internship GenomeScan
+<img src="./img/internship-genomescan.png"
      alt="DNA helix linked to a variant-ranking display" width="300">
 
 This repository contains scripts, analyses, and supporting documents created
