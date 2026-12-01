@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+# Copyright 2023-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name="phen2gene"
 #SBATCH --mem=10G

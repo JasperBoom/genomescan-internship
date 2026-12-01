@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+# Copyright 2023-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 """
 Split pathogenic variants and combine the subsets with training and test sample

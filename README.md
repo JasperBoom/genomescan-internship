@@ -52,4 +52,4 @@ research and development activities.
 
 --------------------
 
-Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+Copyright 2023-2026 Jasper Boom. All rights reserved. See LICENSE.md.

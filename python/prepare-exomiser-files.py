@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+# Copyright 2023-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 """
 Prepare labelled variants and submit Exomiser runs across priority score
