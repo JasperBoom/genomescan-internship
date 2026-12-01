@@ -5,13 +5,15 @@ internship.
 ## Configuration Overview
 File                                                                           | Mode        | Minimum priority score
 ------------------------------------------------------------------------------ | ----------- | ----------------------
-[genome.v14.yml](genome.v14.yml)                                               | `PASS_ONLY` | `0.75`
-[genome.v14.threshold.024.FULL.yml](genome.v14.threshold.024.FULL.yml)         | `FULL`      | `0.24`
-[genome.v14.threshold.024.PASSONLY.yml](genome.v14.threshold.024.PASSONLY.yml) | `PASS_ONLY` | `0.24`
+[genome-v14.yml](genome-v14.yml)                                               | `PASS_ONLY` | `0.75`
+[genome-v14-threshold-024-full.yml](genome-v14-threshold-024-full.yml)         | `FULL`      | `0.24`
+[genome-v14-threshold-024-passonly.yml](genome-v14-threshold-024-passonly.yml) | `PASS_ONLY` | `0.24`
 
 The files specify the genome assembly, phenotype terms, annotation sources,
-analysis steps and output formats. Their values, field names, step order and
-original filenames are preserved.
+analysis steps and output formats. Their values, field names and step order
+are preserved. The files use lower-case names with hyphens, but the wrappers
+still refer to the original names, such as `genome.v14.yml`, in their HPC
+paths.
 
 [prepare-exomiser-files.py](../python/prepare-exomiser-files.py) reads an
 Exomiser YAML template and changes settings for its threshold experiments.

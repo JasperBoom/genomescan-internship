@@ -34,7 +34,7 @@ research and development activities.
 - [TODO.md](TODO.md)
 - docs/
   - [README.md](docs/README.md)
-  - [HPC.md](docs/HPC.md)
+  - [hpc.md](docs/hpc.md)
 - img/
   - [README.md](img/README.md)
 - python/

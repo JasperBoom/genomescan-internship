@@ -44,7 +44,7 @@
 - Adjust nested f-string quotes so the ranking script can be parsed by the
   existing formatter without changing the resulting strings.
 - Add licence footers and consistent headings to the Quarto notebooks while
-  preserving their executable R chunks and sample-based filenames.
+  preserving their executable R chunks.
 - Restructure folders and files for the Snakemake tutorial.
 - Modify the NEAT script and add a script for VEP annotation.
 - Move main data files to a new location on the HPC and adjust file paths.
@@ -73,6 +73,10 @@
 - Major rework of the repository structure and files.
 - Update all documentation to reflect the new structure and files and
   the content of the internship.
+- Rename the HPC document, the sample notebooks and the Exomiser YAML files
+  to lower case, with hyphens between words, such as `docs/hpc.md`,
+  `r-analysis/fr07961000.qmd` and `yaml/genome-v14.yml`. The wrappers keep
+  the original names in their HPC paths.
 
 #### Notes
 - HPC paths and external data requirements still reflect the internship
