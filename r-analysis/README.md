@@ -17,16 +17,16 @@ data analysis, reporting, and interpretation support.
 
 ## Analysis Overview
 Notebook                                                                       | Purpose
------------------------------------------------------------------------------- | --------------------------------------------------------------
-[FR07961000.qmd](FR07961000.qmd)                                               | Explore annotations and thresholds for sample FR07961000.
-[FR07961004.qmd](FR07961004.qmd)                                               | Explore annotations and thresholds for sample FR07961004.
-[clinvar-giab-brain.qmd](clinvar-giab-brain.qmd)                               | Evaluate a ClinVar/GIAB test set with brain tumour variants.
-[clinvar-giab-general.qmd](clinvar-giab-general.qmd)                           | Evaluate a ClinVar/GIAB test set with general cancer variants.
-[clinvar-giab-meningioma.qmd](clinvar-giab-meningioma.qmd)                     | Evaluate a ClinVar/GIAB test set with meningioma variants.
-[create-subsets.qmd](create-subsets.qmd)                                       | Prepare general cancer, brain cancer and meningioma subsets.
-[extra-vep-annotation.qmd](extra-vep-annotation.qmd)                           | Explore additional VEP annotation as a filtering criterion.
-[investigate-roc-plots.qmd](investigate-roc-plots.qmd)                         | Explore ROC plotting and sample annotation distributions.
-[test-general-and-brain-thresholds.qmd](test-general-and-brain-thresholds.qmd) | Compare general cancer and brain cancer thresholds.
+------------------------------------------------------------------------------ | -----------------------------------------------------------------
+[FR07961000.qmd](FR07961000.qmd)                                               | Explore annotations and thresholds for<br>sample FR07961000.
+[FR07961004.qmd](FR07961004.qmd)                                               | Explore annotations and thresholds for<br>sample FR07961004.
+[clinvar-giab-brain.qmd](clinvar-giab-brain.qmd)                               | Evaluate a ClinVar/GIAB test set with<br>brain tumour variants.
+[clinvar-giab-general.qmd](clinvar-giab-general.qmd)                           | Evaluate a ClinVar/GIAB test set with<br>general cancer variants.
+[clinvar-giab-meningioma.qmd](clinvar-giab-meningioma.qmd)                     | Evaluate a ClinVar/GIAB test set with<br>meningioma variants.
+[create-subsets.qmd](create-subsets.qmd)                                       | Prepare general cancer, brain cancer and<br>meningioma subsets.
+[extra-vep-annotation.qmd](extra-vep-annotation.qmd)                           | Explore additional VEP annotation as a<br>filtering criterion.
+[investigate-roc-plots.qmd](investigate-roc-plots.qmd)                         | Explore ROC plotting and sample<br>annotation distributions.
+[test-general-and-brain-thresholds.qmd](test-general-and-brain-thresholds.qmd) | Compare general cancer and brain cancer<br>thresholds.
 
 ## Requirements
 The notebooks use Quarto, R and the packages loaded in their opening code

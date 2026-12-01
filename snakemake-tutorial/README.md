@@ -8,9 +8,9 @@ how final outputs are collected through a default target rule.
 
 ## Workflow Structure
 File                                       | Purpose
------------------------------------------- | ------------------------------------------------------------------
-[snakefile.smk](snakefile.smk)             | Collect final outputs, call variants and request the quality plot.
-[read-mapping.smk](rules/read-mapping.smk) | Map reads with BWA, then sort and index alignments with SAMtools.
+------------------------------------------ | ---------------------------------------------------------------------
+[snakefile.smk](snakefile.smk)             | Collect final outputs, call variants and request the quality<br>plot.
+[read-mapping.smk](rules/read-mapping.smk) | Map reads with BWA, then sort and index alignments with<br>SAMtools.
 [plot-quals.py](scripts/plot-quals.py)     | Plot a histogram of variant quality scores.
 [config.yaml](envs/config.yaml)            | Define samples, paths and the prior mutation rate.
 [rulegraph.svg](images/rulegraph.svg)      | Show the workflow's rule graph.
