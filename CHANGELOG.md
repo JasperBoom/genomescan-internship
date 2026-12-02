@@ -74,7 +74,7 @@
 - Update all documentation to reflect the new structure and files and
   the content of the internship.
 - Rename the HPC document, the sample notebooks and the Exomiser YAML files
-  to lower case, with hyphens between words, such as `docs/hpc.md`,
+  to lower case, with hyphens between words, such as `docs/HPC.md`,
   `r-analysis/fr07961000.qmd` and `yaml/genome-v14.yml`. The wrappers keep
   the original names in their HPC paths.
 

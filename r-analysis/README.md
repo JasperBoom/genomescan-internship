@@ -31,7 +31,7 @@ Notebook                                                                       |
 ## Requirements
 The notebooks use Quarto, R and the packages loaded in their opening code
 chunks. Input data and output paths refer to the original HPC environment;
-see [hpc.md](../docs/hpc.md). Rendering a notebook executes its R code and can
+see [HPC.md](../docs/HPC.md). Rendering a notebook executes its R code and can
 write analysis outputs.
 
 Sample-based filenames and the existing analysis code are retained. The

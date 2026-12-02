@@ -6,7 +6,7 @@ codebase: explaining where data lives, how outputs are organised, and which
 supporting resources are required to run, reproduce, and troubleshoot analyses.
 
 ## Documentation Overview
-- [HPC](hpc.md)
+- [HPC](HPC.md)
   - Original data locations, cluster folders and supporting resources.
 - [Python](../python/README.md)
   - Variant-processing, classification and ranking utilities.
