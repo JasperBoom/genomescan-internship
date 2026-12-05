@@ -24,10 +24,6 @@ This work reflects an internship-driven and learning-oriented development
 process. The main goal was to gain hands-on experience in applied
 bioinformatics and real-world workflow integration.
 
-It was a very valuable and enjoyable period in which I learned a lot,
-both technically and professionally, while contributing to day-to-day
-research and development activities.
-
 ## Table Of Contents
 - [CHANGELOG.md](CHANGELOG.md)
 - [LICENSE.md](LICENSE.md)
