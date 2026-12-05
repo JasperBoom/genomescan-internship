@@ -1,9 +1,7 @@
 # Internship GenomeScan docs
-This folder contains project documentation for the Internship GenomeScan
-repository, with a focus on operational context, data locations, and analysis
-workflows used in HPC environments. It serves as the reference layer around the
-codebase: explaining where data lives, how outputs are organised, and which
-supporting resources are required to run, reproduce, and troubleshoot analyses.
+[HPC.md](HPC.md) lists the cluster directories for input data, references
+and analysis outputs. The guides below describe the scripts, notebooks and
+configuration files that use them.
 
 ## Documentation Overview
 - [HPC](HPC.md)
@@ -13,7 +11,7 @@ supporting resources are required to run, reproduce, and troubleshoot analyses.
 - [R Analysis](../r-analysis/README.md)
   - Quarto notebooks for exploratory analysis and threshold evaluation.
 - [Wrappers](../wrappers/README.md)
-  - Shell entry points for the internship's HPC workflows.
+  - Shell scripts for running the analyses on the cluster.
 - [Container Recipes](../recipes/README.md)
   - Phen2Gene and xengsort container definitions.
 - [Snakemake Tutorial](../snakemake-tutorial/README.md)
@@ -37,7 +35,7 @@ check its syntax.
 Sample identifiers, configuration keys, thresholds and output field names
 are retained for continuity with the original analyses.
 
-## Development Commands
+## Make targets
 Run these commands from the repository root:
 ```bash
 make help

@@ -1,10 +1,6 @@
 # Internship GenomeScan snakemake-tutorial
-This folder contains a compact Snakemake training workflow that demonstrates
-the structure of a reproducible bioinformatics pipeline. It includes a main
-workflow file, modular rule definitions, supporting scripts, and
-configuration-driven inputs and paths. The tutorial is designed to show how
-rules are chained, how sample-wise jobs are expanded from configuration, and
-how final outputs are collected through a default target rule.
+The workflow maps reads for each configured sample, calls variants and
+plots their quality scores. The default target collects the outputs.
 
 ## Workflow Structure
 File                                       | Purpose

@@ -1,18 +1,7 @@
 # Internship GenomeScan wrappers
-This directory contains shell wrapper scripts developed during the GenomeScan
-internship to simplify execution of recurring analysis tasks, pipeline steps,
-tool runs, and environment-specific commands.
-
-These wrappers were primarily designed as practical command-line helpers for
-internal workflow execution and reproducibility during internship work.
-
-This work was created during an internship period from November 2023 to
-August 2024.
-
-The scripts reflect internship-driven, student-level development with a
-strong focus on learning, experimentation, and iterative workflow improvement.
-The primary goal was to gain practical experience in bioinformatics pipeline
-orchestration and tool integration in real-world settings.
+These scripts prepare references and test datasets, run annotation tools,
+and invoke the [Python utilities](../python/README.md) for filtering,
+ranking and benchmarking variants.
 
 ## Wrapper Overview
 Script                                                       | Purpose
@@ -43,15 +32,6 @@ alternative commands or commented-out function calls. Read the selected
 `main` function and the
 [environment notes](../docs/README.md#environment-and-paths) before using a
 wrapper.
-
-The wrappers are examples of the internship workflows, not portable launch
-commands. Their cluster paths and scheduler settings have been preserved.
-
-## Notes
-- Wrapper behaviour and required arguments differ per script.
-- Many scripts assume specific tools, environments, paths, or cluster settings.
-- Some wrappers were built for focused internal internship workflows and may
-  require adaptation for other systems.
 
 --------------------
 

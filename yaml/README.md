@@ -1,6 +1,6 @@
 # Internship GenomeScan yaml
-This folder contains Exomiser analysis configuration files used during the
-internship.
+The three YAML files set the output mode and minimum priority score for
+Exomiser runs.
 
 ## Configuration Overview
 File                                                                           | Mode        | Minimum priority score

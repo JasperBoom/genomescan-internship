@@ -1,19 +1,6 @@
 # Internship GenomeScan r-analysis
-This directory contains R/Quarto analysis files developed during the
-GenomeScan internship for exploratory analysis, threshold testing, annotation
-checks, and reporting around variant interpretation workflows.
-
-These analyses were created as practical research and validation notebooks,
-typically executed in a local analysis environment as part of broader
-internship experiments.
-
-This work was created during an internship period from November 2023 to
-August 2024.
-
-The material reflects internship-driven, student-level development with a
-strong emphasis on learning, experimentation, and iterative analysis. The
-primary goal was to build practical experience in applied bioinformatics
-data analysis, reporting, and interpretation support.
+These Quarto notebooks use R to compare variant annotations and filtering
+thresholds across individual samples and ClinVar/GIAB test sets.
 
 ## Analysis Overview
 Notebook                                                                       | Purpose
@@ -33,15 +20,6 @@ The notebooks use Quarto, R and the packages loaded in their opening code
 chunks. Input data and output paths refer to the original HPC environment;
 see [HPC.md](../docs/HPC.md). Rendering a notebook executes its R code and can
 write analysis outputs.
-
-Sample-based filenames and the existing analysis code are retained. The
-formatting pass does not rerun the experiments or validate their conclusions.
-
-## Notes
-- Analyses may rely on project-specific datasets and paths.
-- Expected inputs, outputs, and assumptions can differ per file.
-- Some reports were built for focused internal validation use during the
-  internship period.
 
 --------------------
 
