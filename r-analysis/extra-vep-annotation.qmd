@@ -139,10 +139,8 @@ FR07961001.thresholding.benign <- FR07961001.format |>
     mutate(MODEL = "Benign")
 
 # Combine the two subsets, now including a column with the classification.
-# One issue to keep in mind, sometimes variants will have contradictions in
-# the thresholds, so CADD might be below the threshold (benign) but CAPICE
-# could be above the threshold (pathogenic).
-# This requires an extra rule.
+# Conflicting scores need an extra rule, for example when CADD is below
+# its threshold (benign) and CAPICE is above its threshold (pathogenic).
 FR07961001.thresholding.total <- rbind(
     FR07961001.thresholding.pathogenic,
     FR07961001.thresholding.benign
